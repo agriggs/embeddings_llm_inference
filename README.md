@@ -179,7 +179,23 @@ To see the speed of each request while the server is running:
 docker logs llama 2>&1 | grep "eval time"
 ```
 
-An RTX 5080 in WSL Ubuntu 24.04 generated about 220 tokens per second with `gpt-oss-20b`.
+To watch GPU power, load, and memory once per second, run this in another terminal
+during inference. Press Ctrl+C to stop it.
+```bash
+nvidia-smi --query-gpu=power.draw,utilization.gpu,memory.used --format=csv -lms 1000
+```
+
+Example results with `gpt-oss-20b` on an RTX 5080 in WSL Ubuntu 24.04:
+
+| Measurement | Result |
+| --- | --- |
+| Generation speed | About 220 tokens per second |
+| GPU power, idle with the model loaded | About 13 W |
+| GPU power, generating | About 225 W |
+| GPU memory in use, including other apps | About 13.7 GB |
+
+If the computer is on a UPS, check that its watt rating covers the whole system under
+load, not just the GPU.
 
 ## Example Outputs
 

@@ -12,6 +12,7 @@ Updated to use multiple Large Language Models (LLMs) and removed the sample code
 - [Model Configuration](#model-configuration)
 - [Create the Embeddings (RAG Vectors)](#create-the-embeddings-rag-vectors)
 - [Run GenAI Inference](#run-genai-inference)
+- [Run with a Local LLM](#run-with-a-local-llm)
 - [Example Outputs](#example-outputs)
 
 ## API Keys
@@ -122,6 +123,63 @@ Claude
 ```
 python llm_car_review_context.py claude
 ```
+
+## Run with a Local LLM
+
+The `openai` option also works with a local server that uses the OpenAI API format,
+so no code changes or cloud LLM API keys are needed. These steps run OpenAI's open
+`gpt-oss-20b` model with [llama.cpp](https://github.com/ggml-org/llama.cpp) in Docker.
+
+You need:
+
+- Linux or WSL with Docker
+- An NVIDIA GPU with 16 GB of memory, available to Docker
+
+Check that Docker can use the GPU:
+```bash
+docker run --rm --gpus all ubuntu nvidia-smi
+```
+
+Start the server and leave it running:
+```bash
+docker run --rm --name llama --gpus all \
+  -p 127.0.0.1:8080:8080 \
+  -v llama-cache:/root/.cache \
+  ghcr.io/ggml-org/llama.cpp:server-cuda \
+  -hf ggml-org/gpt-oss-20b-GGUF \
+  -ngl 99 -c 16384 --jinja --host 0.0.0.0 --port 8080
+```
+The first run downloads the Docker image and a model of about 13 GB. The model is
+kept in the `llama-cache` volume. Press Ctrl+C to stop the server.
+
+In a second terminal, wait until this returns `{"status":"ok"}`:
+```bash
+curl http://localhost:8080/health
+```
+
+With the virtual environment active and the embeddings built, run inference:
+```bash
+export OPENAI_BASE_URL=http://localhost:8080/v1
+export OPENAI_API_KEY=local
+export OPENAI_MODEL=gpt-oss-20b
+python llm_car_review_context.py openai
+```
+
+- `OPENAI_BASE_URL` sends requests to the local server instead of OpenAI.
+- `OPENAI_API_KEY` can be any text. The client requires a value, but the server does not check it.
+- `OPENAI_MODEL` is only a label here. The server's `-hf` value decides which model answers.
+
+These variables apply only to the current terminal. Open a new one to use OpenAI's cloud models again.
+
+To use a different model, restart the server with another `-hf` value, such as
+`ggml-org/gemma-4-12B-it-GGUF:Q4_0`, and update `OPENAI_MODEL` to match.
+
+To see the speed of each request while the server is running:
+```bash
+docker logs llama 2>&1 | grep "eval time"
+```
+
+An RTX 5080 in WSL Ubuntu 24.04 generated about 220 tokens per second with `gpt-oss-20b`.
 
 ## Example Outputs
 

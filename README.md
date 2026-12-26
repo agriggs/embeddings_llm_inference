@@ -132,15 +132,17 @@ so no code changes or cloud LLM API keys are needed. These steps run OpenAI's op
 
 You need:
 
-- Linux or WSL with Docker
+- Docker on Linux, WSL, or Windows (Docker Desktop)
 - An NVIDIA GPU with 16 GB of memory, available to Docker
 
 Check that Docker can use the GPU:
-```bash
+```
 docker run --rm --gpus all ubuntu nvidia-smi
 ```
 
-Start the server and leave it running:
+Start the server and leave it running.
+
+Linux / WSL
 ```bash
 docker run --rm --name llama --gpus all \
   -p 127.0.0.1:8080:8080 \
@@ -149,19 +151,40 @@ docker run --rm --name llama --gpus all \
   -hf ggml-org/gpt-oss-20b-GGUF \
   -ngl 99 -c 16384 --jinja --host 0.0.0.0 --port 8080
 ```
+
+Windows (PowerShell)
+```powershell
+docker run --rm --name llama --gpus all `
+  -p 127.0.0.1:8080:8080 `
+  -v llama-cache:/root/.cache `
+  ghcr.io/ggml-org/llama.cpp:server-cuda `
+  -hf ggml-org/gpt-oss-20b-GGUF `
+  -ngl 99 -c 16384 --jinja --host 0.0.0.0 --port 8080
+```
+
 The first run downloads the Docker image and a model of about 13 GB. The model is
 kept in the `llama-cache` volume. Press Ctrl+C to stop the server.
 
 In a second terminal, wait until this returns `{"status":"ok"}`:
-```bash
+```
 curl http://localhost:8080/health
 ```
 
-With the virtual environment active and the embeddings built, run inference:
+With the virtual environment active and the embeddings built, run inference.
+
+Linux / WSL
 ```bash
 export OPENAI_BASE_URL=http://localhost:8080/v1
 export OPENAI_API_KEY=local
 export OPENAI_MODEL=gpt-oss-20b
+python llm_car_review_context.py openai
+```
+
+Windows (PowerShell)
+```powershell
+$env:OPENAI_BASE_URL = "http://localhost:8080/v1"
+$env:OPENAI_API_KEY = "local"
+$env:OPENAI_MODEL = "gpt-oss-20b"
 python llm_car_review_context.py openai
 ```
 
@@ -175,13 +198,20 @@ To use a different model, restart the server with another `-hf` value, such as
 `ggml-org/gemma-4-12B-it-GGUF:Q4_0`, and update `OPENAI_MODEL` to match.
 
 To see the speed of each request while the server is running:
+
+Linux / WSL
 ```bash
 docker logs llama 2>&1 | grep "eval time"
 ```
 
+Windows (PowerShell)
+```powershell
+docker logs llama 2>&1 | Select-String "eval time"
+```
+
 To watch GPU power, load, and memory once per second, run this in another terminal
 during inference. Press Ctrl+C to stop it.
-```bash
+```
 nvidia-smi --query-gpu=power.draw,utilization.gpu,memory.used --format=csv -lms 1000
 ```
 

@@ -28,14 +28,19 @@ First set up the Python environment and build the embeddings, as described in th
 
 The server's `-hf` value selects the model. The commands below use `gpt-oss-20b`.
 To use Gemma, replace the model options with the ones in this table and restart the server.
+Speeds are for writing, in tokens per second.
 
-| Model | Model options | Speed on RTX 5080 |
-| --- | --- | --- |
-| OpenAI gpt-oss-20b | `-hf ggml-org/gpt-oss-20b-GGUF --reasoning-effort low` | About 220 tokens per second |
-| Google Gemma 4 12B | `-hf ggml-org/gemma-4-12B-it-GGUF:Q4_0 --no-mmproj --reasoning-budget 0` | About 100 tokens per second |
+| Model | Model options | RTX 5080 | Arc Pro B60 |
+| --- | --- | --- | --- |
+| OpenAI gpt-oss-20b | `-hf ggml-org/gpt-oss-20b-GGUF --reasoning-effort low` | About 220 | About 70 |
+| Google Gemma 4 12B | `-hf ggml-org/gemma-4-12B-it-GGUF:Q4_0 --no-mmproj --reasoning-budget 0` | About 100 | About 39 |
+| Google Gemma 4 26B A4B | `-hf ggml-org/gemma-4-26B-A4B-it-GGUF:Q4_0 --no-mmproj --reasoning-budget 0` | About 48 | About 75 |
 
 Low reasoning effort reduces the chance of gpt-oss-20b getting stuck in a reasoning loop.
 The Gemma options turn off image input and thinking.
+
+Gemma 4 26B A4B is a 14.6 GB download, a tight fit on a 16 GB card. Its RTX 5080 speed was
+measured without `-ngl 99`, which lets llama.cpp keep part of the model in system RAM.
 
 ## NVIDIA RTX 5080
 

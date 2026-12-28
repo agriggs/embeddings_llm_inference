@@ -118,7 +118,7 @@ or on another computer.
    ```bash
    cd /opt/llm
    docker compose up -d
-   docker compose logs llama | grep -i vulkan
+   docker compose logs -f --tail 50
    ```
 
 Models are kept in `/opt/llm/models`. To stop the server, run `docker compose down`.

@@ -1,7 +1,7 @@
 # Run with a Local LLM
 
-The app's `openai` option also works with a local server that uses the OpenAI API
-format, so no code changes or cloud LLM API keys are needed. These steps use
+The app's `openai` option also works with a server on your own computer or home network
+that uses the OpenAI API format, so no code changes or cloud LLM API keys are needed. These steps use
 [llama.cpp](https://github.com/ggml-org/llama.cpp) in Docker.
 
 First set up the Python environment and build the embeddings, as described in the
@@ -75,6 +75,36 @@ docker run --rm --name llama --gpus all `
 The first run downloads the Docker image and a model of about 13 GB. The model is
 kept in the `llama-cache` volume. Press Ctrl+C to stop the server.
 
+### Allow Access from Your Home Network
+
+The commands above accept connections only from the same computer. To run the app on another
+machine, make two changes to the `docker run` command:
+
+1. Replace `-p 127.0.0.1:8080:8080` with `-p 0.0.0.0:8080:8080`.
+2. Add an API key to the end of the last line. Replace `choose-a-key` with your own key:
+   ```
+   --api-key choose-a-key
+   ```
+
+On Windows, also allow the port through the firewall. Run this in PowerShell as Administrator.
+Replace `HOME-NETWORK-SUBNET` with your home network's subnet in CIDR format, which often ends
+in `/24`:
+```powershell
+New-NetFirewallRule -DisplayName "llama.cpp 8080" -Direction Inbound -Protocol TCP `
+  -LocalPort 8080 -RemoteAddress HOME-NETWORK-SUBNET -Action Allow
+```
+
+This rule does not override broader rules, such as one created by Docker Desktop. Keep the
+API key set, and do not forward the port on your router.
+
+On the other machine, use the server's IP address and the same API key in
+[Run the App](#run-the-app).
+
+To remove the firewall rule later:
+```powershell
+Remove-NetFirewallRule -DisplayName "llama.cpp 8080"
+```
+
 ## Intel Arc Pro B60 on Proxmox
 
 The server runs in Docker inside a Debian 13 LXC. The app can run in a separate LXC
@@ -131,13 +161,25 @@ forward the port on your router.
 
 ## Run the App
 
-Wait until the server returns `{"status":"ok"}`. For a server on another machine,
-replace `localhost` with its IP address here and in `OPENAI_BASE_URL`.
+The app can run on the same computer as the server or on a different one:
+
+| Server location | Server address | API key |
+| --- | --- | --- |
+| Same computer | `localhost` | Any text, unless the server has a key |
+| Another computer or LXC | The server's IP address | The server's `--api-key` value |
+
+A remote server must accept network connections. The B60 setup above already does. For the
+RTX 5080, see [Allow Access from Your Home Network](#allow-access-from-your-home-network).
+
+From the computer that will run the app, check that the server returns `{"status":"ok"}`.
+For a remote server, replace `localhost` with its IP address:
 ```
 curl http://localhost:8080/health
 ```
 
 With the virtual environment active, run inference in a second terminal.
+
+### Server on the Same Computer
 
 Linux / WSL
 ```bash
@@ -155,7 +197,30 @@ $env:OPENAI_MODEL = "gpt-oss-20b"
 python llm_car_review_context.py openai
 ```
 
-- `OPENAI_BASE_URL` sends requests to the local server instead of OpenAI.
+### Server on Another Computer
+
+Replace `SERVER-IP` with the server's IP address and `choose-a-key` with its API key.
+The embeddings must be built on the computer running the app, not on the server.
+
+Linux / WSL
+```bash
+export OPENAI_BASE_URL=http://SERVER-IP:8080/v1
+export OPENAI_API_KEY=choose-a-key
+export OPENAI_MODEL=gpt-oss-20b
+python llm_car_review_context.py openai
+```
+
+Windows (PowerShell)
+```powershell
+$env:OPENAI_BASE_URL = "http://SERVER-IP:8080/v1"
+$env:OPENAI_API_KEY = "choose-a-key"
+$env:OPENAI_MODEL = "gpt-oss-20b"
+python llm_car_review_context.py openai
+```
+
+### Settings
+
+- `OPENAI_BASE_URL` sends requests to your own server instead of OpenAI.
 - `OPENAI_API_KEY` must match the server's `--api-key`. If the server has no key, any text works.
 - `OPENAI_MODEL` is only a label here. The server's `-hf` value decides which model answers.
 

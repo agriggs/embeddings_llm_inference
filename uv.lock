@@ -1,12 +1,23 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
-    "python_full_version >= '3.13' and sys_platform == 'win32'",
-    "python_full_version >= '3.13' and sys_platform != 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform != 'win32'",
+    "python_full_version >= '3.13' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version >= '3.13' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version >= '3.13' and sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version >= '3.13' and sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version >= '3.13' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version < '3.13' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version < '3.13' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version < '3.13' and sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version < '3.13' and sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version < '3.13' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
 ]
+conflicts = [[
+    { package = "embeddings-llm-inference", extra = "cpu" },
+    { package = "embeddings-llm-inference", extra = "cuda" },
+    { package = "embeddings-llm-inference", extra = "xpu" },
+]]
 
 [[package]]
 name = "annotated-doc"
@@ -397,25 +408,167 @@ wheels = [
 
 [[package]]
 name = "cuda-bindings"
-version = "12.9.4"
+version = "12.9.11"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
 dependencies = [
-    { name = "cuda-pathfinder", marker = "sys_platform != 'win32'" },
+    { name = "cuda-pathfinder", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a9/c1/dabe88f52c3e3760d861401bb994df08f672ec893b8f7592dc91626adcf3/cuda_bindings-12.9.4-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fda147a344e8eaeca0c6ff113d2851ffca8f7dfc0a6c932374ee5c47caa649c8", size = 12151019, upload-time = "2025-10-21T14:51:43.167Z" },
-    { url = "https://files.pythonhosted.org/packages/63/56/e465c31dc9111be3441a9ba7df1941fe98f4aa6e71e8788a3fb4534ce24d/cuda_bindings-12.9.4-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:32bdc5a76906be4c61eb98f546a6786c5773a881f3b166486449b5d141e4a39f", size = 11906628, upload-time = "2025-10-21T14:51:49.905Z" },
-    { url = "https://files.pythonhosted.org/packages/a3/84/1e6be415e37478070aeeee5884c2022713c1ecc735e6d82d744de0252eee/cuda_bindings-12.9.4-cp313-cp313t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:56e0043c457a99ac473ddc926fe0dc4046694d99caef633e92601ab52cbe17eb", size = 11925991, upload-time = "2025-10-21T14:51:56.535Z" },
-    { url = "https://files.pythonhosted.org/packages/d1/af/6dfd8f2ed90b1d4719bc053ff8940e494640fe4212dc3dd72f383e4992da/cuda_bindings-12.9.4-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8b72ee72a9cc1b531db31eebaaee5c69a8ec3500e32c6933f2d3b15297b53686", size = 11922703, upload-time = "2025-10-21T14:52:03.585Z" },
-    { url = "https://files.pythonhosted.org/packages/6c/19/90ac264acc00f6df8a49378eedec9fd2db3061bf9263bf9f39fd3d8377c3/cuda_bindings-12.9.4-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:d80bffc357df9988dca279734bc9674c3934a654cab10cadeed27ce17d8635ee", size = 11924658, upload-time = "2025-10-21T14:52:10.411Z" },
+    { url = "https://files.pythonhosted.org/packages/e6/07/6ed9adde0d91573e4397a597ca6ebc0cbb5ce7afab7ba857e8e99db87629/cuda_bindings-12.9.11-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:2188d81b9c3a495691503bc527e018419a9c7ed8b822b2c02d2e0721da55348c", size = 5382870, upload-time = "2026-11-20T16:52:28.367Z" },
+    { url = "https://files.pythonhosted.org/packages/ad/b1/b7419d88a8de1ea9c0ff112b82ad58171614b19fc8304e81e53e2a34a364/cuda_bindings-12.9.11-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:81c2cca411b119d80c0e820bf4436dadd45c322ee8a01406de82e0d9dc3c9c03", size = 6064421, upload-time = "2026-11-20T16:52:29.93Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/af/85bb9274e16312be6d0a95f8cf06dc5547da81bdb7b45559dff8ac37ee11/cuda_bindings-12.9.11-cp312-cp312-win_amd64.whl", hash = "sha256:e32b5ed4d584cc9a633fc3f7fa5b7ba145d1c757a392548263446e2f2e127a68", size = 6464022, upload-time = "2026-11-20T16:52:31.48Z" },
+    { url = "https://files.pythonhosted.org/packages/52/1f/7f2414a2c02f1d74f610a24843af57d0e348d1da942d73dd20bddb0fe710/cuda_bindings-12.9.11-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ab4344aa69141879e072f6e4d30a0bb2d0d6cbd7cbfe67a2b585bad527adec77", size = 5394241, upload-time = "2026-11-20T16:52:33.29Z" },
+    { url = "https://files.pythonhosted.org/packages/66/af/b2eee1346d198f9a2722f2316fe33f52b2b8188c5d252396d3eed9f8a488/cuda_bindings-12.9.11-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:eaeb24634aed297b21ed3dade3afad6070f081ecf580b7bd02fc1cd23aa1a667", size = 6051409, upload-time = "2026-11-20T16:52:34.865Z" },
+    { url = "https://files.pythonhosted.org/packages/ea/ea/a9ec8561a1657de3ed9223e805e733e17e105e81ed2ddab100a1d8c1290f/cuda_bindings-12.9.11-cp313-cp313-win_amd64.whl", hash = "sha256:b89c62a338c51e421572f00323d7c7a24bfca7d54d75232e611a3790e205d043", size = 6401928, upload-time = "2026-11-20T16:52:36.449Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/a6/ccde55ab005c2e629b300bc3e0fc43aedbccf384951ee3dae4dba40c3be7/cuda_bindings-12.9.11-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:94ab46323a074eae38c1150d64875f59279a38b80f4406be89c55fe36e473b5e", size = 5460860, upload-time = "2026-11-20T16:52:38.087Z" },
+    { url = "https://files.pythonhosted.org/packages/9b/63/c61f0e1f0a2c9d6a169cdc9157505a4178f26ded3a0493dd674393cab017/cuda_bindings-12.9.11-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5b621aef506f5777d54860a0251f24541d05916a6011b73fa4b076e0875ae8fd", size = 6092401, upload-time = "2026-11-20T16:52:39.876Z" },
+    { url = "https://files.pythonhosted.org/packages/05/21/533b19bde250b249236ecfe2a02e444a9dc1c44bbdeb524e56ac1c6d10b5/cuda_bindings-12.9.11-cp314-cp314-win_amd64.whl", hash = "sha256:4f85457b741b1f108d204ff617000aed9918b939246293aea9a693b7b0040a09", size = 6551210, upload-time = "2026-11-20T16:52:41.534Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/1b/a14b3a2d73f6e5d0adb5125c6cec1ae179575d42ae01bb29acbf7ecb8d71/cuda_bindings-12.9.11-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:2018c9a3c51d46178bc5fed3099e5a545219c12a021439c3b620a7eb9559eb4a", size = 5533228, upload-time = "2026-11-20T16:52:43.092Z" },
+    { url = "https://files.pythonhosted.org/packages/70/c1/4f81fdc8796c8da90eed59b007247a4be7e044711697dd23755aec214724/cuda_bindings-12.9.11-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:adb9cac062e58b263429b874aced61957a0abf730d6e774cff464eaaed4a7293", size = 6032107, upload-time = "2026-11-20T16:52:44.84Z" },
+    { url = "https://files.pythonhosted.org/packages/da/1b/7bf3f70eea0ca5ce747b739ac66585814d3b34b0e217669dc5cf43ece14b/cuda_bindings-12.9.11-cp314-cp314t-win_amd64.whl", hash = "sha256:6383bf12da2b0d361aae30d991fb38cc0016ceed1395f4be99ae85a7cd151a35", size = 7416238, upload-time = "2026-11-20T16:52:46.403Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/13/0c9c56f3abf354c0a23f412ccba1a175a2deba2cb5f16165428c204aa95e/cuda_bindings-12.9.11-cp315-cp315-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:43e4c49f4c17c2219d05ec0a40eb5edfa9b040d847e1295bdf8bb8e483011786", size = 5463171, upload-time = "2026-11-20T16:52:48.555Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/ef/7def8d55896f0c7241a2bcd05e20fcfc2c2dd41a698146b939b59cc3552f/cuda_bindings-12.9.11-cp315-cp315-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:38736592f53faed06bcc075522bc19f149c5993988c0f0050fd018ea41dbd40c", size = 6095309, upload-time = "2026-11-20T16:52:50.356Z" },
+    { url = "https://files.pythonhosted.org/packages/04/8d/abfe076300a0f671d255589d0109216c409352929adaede4932568a379ca/cuda_bindings-12.9.11-cp315-cp315-win_amd64.whl", hash = "sha256:dd11bcd4180f3aeae37dd2a7100f09e57149f4779a0f2d87bd838bcebef0bdfb", size = 6551310, upload-time = "2026-11-20T16:52:51.963Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/3c/d522bd9fcba61bb788874a96362505f49259710a90aed694b5563fa937dc/cuda_bindings-12.9.11-cp315-cp315t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:d4043381163dfd7909d714cdb681ca790a996f51e575c6ff147c98d6a462f5ff", size = 5515161, upload-time = "2026-11-20T16:52:53.495Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/f3/d20e883a24c8830f413d58c66574d195e68d38ecc1b7da0feb94dc8f40b3/cuda_bindings-12.9.11-cp315-cp315t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:aa3ec1be24f58595b9d3b95c6a571bf7b05e7f6577ff0e008def8cfd029e9f40", size = 6021698, upload-time = "2026-11-20T16:52:55.126Z" },
+    { url = "https://files.pythonhosted.org/packages/87/03/bb96140ac67152020ab4ec3219193909aaff79b51104c64f8156d8eebdd7/cuda_bindings-12.9.11-cp315-cp315t-win_amd64.whl", hash = "sha256:12797959c769acf91e3ceb1380cb99a5d3e01380d39a3b46ec32c6793b1fd41c", size = 7413297, upload-time = "2026-11-20T16:52:57.038Z" },
+]
+
+[[package]]
+name = "cuda-bindings"
+version = "13.5.1"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
+dependencies = [
+    { name = "cuda-pathfinder", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/03/ed/cebf3832661094e57804f4bb98cccbf756978a12d748f02dacb03f79f786/cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:956b02834f51bbc18149f1b064ec494027bd30af164cbedcb2f836958ef36ddc", size = 7340228, upload-time = "2026-12-08T01:03:26.951Z" },
+    { url = "https://files.pythonhosted.org/packages/84/66/e9c8ab43f7ebeeb0dadf575f76d3a277b7b52157c88c0e1e74a0d9a61611/cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fb2dc7ec757658eaa49cabb6cc940fef6c52e896dfd1c26e13f34f389240e31b", size = 8371525, upload-time = "2026-12-08T01:03:28.746Z" },
+    { url = "https://files.pythonhosted.org/packages/72/1a/bf0f94cc32e3285d75a59365574e824a3d2b9460c6e705c6a7ef58e250b9/cuda_bindings-13.5.1-cp312-cp312-win_amd64.whl", hash = "sha256:48f07db5c8b6181bfb6c8af29fecea42d2d854e99db86db50670f5a0874a16cd", size = 8490455, upload-time = "2026-12-08T01:03:30.424Z" },
+    { url = "https://files.pythonhosted.org/packages/38/d1/2db5cc2e3833b45348b89799e0f0875226ca0e4dd48fb8ad3d311730ecd3/cuda_bindings-13.5.1-cp312-cp312-win_arm64.whl", hash = "sha256:f1fd9c01994140cf2992da9f0cba3386b27e7117b9d0ae4f1136acdab14f4f14", size = 7300962, upload-time = "2026-12-08T01:03:32.401Z" },
+    { url = "https://files.pythonhosted.org/packages/04/0a/05a4f5e2b81838419b77c97f6d6d9de706d5461f25dcd3063ad4bd5b95fb/cuda_bindings-13.5.1-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:b69a347ba7b5e16e8a300d1b85754f0d6990e7d71654b3ca3cbec230713ce091", size = 7372466, upload-time = "2026-12-08T01:03:34.339Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/bf/43345ee5fd5c517e3f007dcdbd92cdb897b18cd23f3980e9802e49922c48/cuda_bindings-13.5.1-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:25aaf2c2fdd5ea901e6af1db09eb7e7b18d9829ba12ffcdbbee1f7023d75285d", size = 8369949, upload-time = "2026-12-08T01:03:36.083Z" },
+    { url = "https://files.pythonhosted.org/packages/e1/ca/d07dcefa123efa990ffaaaad6e5267bd4ac747f89dcc96735e50f2ef41c3/cuda_bindings-13.5.1-cp313-cp313-win_amd64.whl", hash = "sha256:7d3f100fc74b05d0d9cb5ae85f6f9f59871a7eb665313f4c73aafbc88f2bb3bb", size = 8427193, upload-time = "2026-12-08T01:03:37.765Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/88/82ea1c94bc6f41f69ba427981d848ebb732405c08c7574e9bd15aa6753dc/cuda_bindings-13.5.1-cp313-cp313-win_arm64.whl", hash = "sha256:1a6fe31714413025475fe73ec7713031b8ece8fb6789300ba4010f9663a64245", size = 7253980, upload-time = "2026-12-08T01:03:40.089Z" },
+    { url = "https://files.pythonhosted.org/packages/4b/74/e4b8a077144f3a21fd693f91db06de25c932bc96fcd9ef0818d1fbbd1a60/cuda_bindings-13.5.1-cp314-cp314-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:47eb037d2f4091a35722978a0787513702cdffdcecf8646f4829331fdae029fb", size = 7458239, upload-time = "2026-12-08T01:03:41.759Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/d2/552682a6999bd5d9f0593e80a27bb8537315d902a43931362089f10a7388/cuda_bindings-13.5.1-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:8a427799890c94b94ad919d9d752ada2228a33f939bb89314616219b07aee80d", size = 8428951, upload-time = "2026-12-08T01:03:43.982Z" },
+    { url = "https://files.pythonhosted.org/packages/50/5c/5381b228f6564b65ab1e312a60f03011f636e465deed73808939f8eeeb3e/cuda_bindings-13.5.1-cp314-cp314-win_amd64.whl", hash = "sha256:ea6086c34620b9f9db3c4cbefef2d8ae429b7f1b79c1f5910bb22d250d63bc13", size = 8606196, upload-time = "2026-12-08T01:03:46.52Z" },
+    { url = "https://files.pythonhosted.org/packages/f6/12/641d664b746f822821bc53019d0d24ce5db8eea6c9af4152115e6d6849ae/cuda_bindings-13.5.1-cp314-cp314-win_arm64.whl", hash = "sha256:0b1b81306a3eda6768aa5a1b1c19c61411db4df0e6aa81541a09d76b776e35d0", size = 7846891, upload-time = "2026-12-08T01:03:49.031Z" },
+    { url = "https://files.pythonhosted.org/packages/0e/dd/b408f1875dd6e52ea41ffa5e66d4bb9ffe76bf16cb52715d0221a7c0572d/cuda_bindings-13.5.1-cp314-cp314t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:a8098605ab84560f97087c09e6fd82be707bb5bbab50e13cb0eabbf8450a7234", size = 7541400, upload-time = "2026-12-08T01:03:50.616Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/28/fed51df971d357df688f48acdb6204046d725deaefc5ed12099902636add/cuda_bindings-13.5.1-cp314-cp314t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e8e4ca4cffdb596470160546341b269d93447337e2301eed0fd37cb7805bc924", size = 8323394, upload-time = "2026-12-08T01:03:52.808Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/1b/82a79f7ff33f61de1a4c16af348c616bb40c280466bebb984323675db6eb/cuda_bindings-13.5.1-cp314-cp314t-win_amd64.whl", hash = "sha256:44df263b020cee2b4c74724201ad454c8b3abfb33aeb0a99a965d5e582228c89", size = 9738654, upload-time = "2026-12-08T01:03:54.766Z" },
+    { url = "https://files.pythonhosted.org/packages/00/b0/346f4e1d2692ce346e62f44288d97ffca3b1f7985d8cd4de34dbfffe43a1/cuda_bindings-13.5.1-cp314-cp314t-win_arm64.whl", hash = "sha256:030fa3058475592a89d39a3e1c1f266ea1fc76b23a8761ef4c12838099280f30", size = 7386018, upload-time = "2026-12-08T01:03:56.725Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/29/cf3b5026294e334f9be83bf6951153f85d4456dd47b39927133f6c49f9b9/cuda_bindings-13.5.1-cp315-cp315-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:cc17d3c18194558b8089fb4f548e2a7fed7c29cae3946fc0566d07f5da949560", size = 7465634, upload-time = "2026-12-08T01:03:58.509Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/aa/46fb3c400313536f332761b3e6614f8a18bbd1d946ba6e1538b5cb89a69e/cuda_bindings-13.5.1-cp315-cp315-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5a3b958b521b97fd4cf86bd0f14d3529a2389b44cf68be021b0533ab142785a3", size = 8434333, upload-time = "2026-12-08T01:04:00.136Z" },
+    { url = "https://files.pythonhosted.org/packages/04/9b/13c630db92e477333b1d9405bd38a30ea7fc0737b10515d51b913796b0b4/cuda_bindings-13.5.1-cp315-cp315-win_amd64.whl", hash = "sha256:6d6e6895dbecd7d31c8a27529b83fb6898b4326d23730263f55442fb910eb560", size = 8606476, upload-time = "2026-12-08T01:04:02.515Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/ef/86ea0762e11c206213764e0124575ded123a9c3ca6864e9a1ea86d830c1f/cuda_bindings-13.5.1-cp315-cp315-win_arm64.whl", hash = "sha256:e7275193cdbede19e8c79bffb9fb91e24d94732ed3dac5d167b4001a226c6901", size = 7853210, upload-time = "2026-12-08T01:04:04.574Z" },
+    { url = "https://files.pythonhosted.org/packages/ba/31/ec125403a210ffa453972967e8d93641e97af4318c3130ecd6085b1dccea/cuda_bindings-13.5.1-cp315-cp315t-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:8eb2ee5a7949db8b03676aaee19f1c7a263cc75c3b7bfe95af52b4c3f5f2cc0b", size = 7562333, upload-time = "2026-12-08T01:04:06.306Z" },
+    { url = "https://files.pythonhosted.org/packages/16/7b/776752da4659fe894df02420c925075fbb083e53e078afff93e1889c7679/cuda_bindings-13.5.1-cp315-cp315t-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:27865083179fc13eb02b3ce9a4c8a6f24f1e55d91365b3a7919c69e5c20f61a3", size = 8358786, upload-time = "2026-12-08T01:04:08.06Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/d8/1b07a3ce174450636d23f1ca53531b2b4054dc4e1655dcb1675a5b6da7dd/cuda_bindings-13.5.1-cp315-cp315t-win_amd64.whl", hash = "sha256:efe96a2c6734a819ba4957468b595522f2c9bed29e367369df050a7cba6b3813", size = 9735178, upload-time = "2026-12-08T01:04:09.819Z" },
+    { url = "https://files.pythonhosted.org/packages/b9/a5/11e2ee2facf0f0acda80dd01d1a01479409ace0759cfc6e89f90f849ebc1/cuda_bindings-13.5.1-cp315-cp315t-win_arm64.whl", hash = "sha256:8927056505dc702720e9d7af8d729cb178d1207ac81696fa2e2d2eed4bb1547b", size = 7381883, upload-time = "2026-12-08T01:04:11.921Z" },
 ]
 
 [[package]]
 name = "cuda-pathfinder"
-version = "1.3.4"
+version = "1.10.2"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b8/5e/db279a3bfbd18d59d0598922a3b3c1454908d0969e8372260afec9736376/cuda_pathfinder-1.3.4-py3-none-any.whl", hash = "sha256:fb983f6e0d43af27ef486e14d5989b5f904ef45cedf40538bfdcbffa6bb01fb2", size = 30878, upload-time = "2026-02-11T18:50:31.008Z" },
+    { url = "https://files.pythonhosted.org/packages/57/a1/f429c98a636585afdbfdbcc54b60572b5f355326e2e4d4137640d4fa8bb3/cuda_pathfinder-1.10.2-py3-none-any.whl", hash = "sha256:8852df4715c81592b3eda8aa51dc5c1303116507eda5f4e0250305628ae8c8af", size = 65121, upload-time = "2026-12-22T20:24:08.011Z" },
+]
+
+[[package]]
+name = "cuda-toolkit"
+version = "12.8.1"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d4/c8/7dce3a0b15b42a3b58e7d96eb22a687d3bf2c44e01d149a6874629cd9938/cuda_toolkit-12.8.1-py2.py3-none-any.whl", hash = "sha256:adc7906af4ecbf9a352f9dca5734eceb21daec281ccfcf5675e1d2f724fc2cba", size = 2283, upload-time = "2025-08-13T02:03:07.842Z" },
+]
+
+[package.optional-dependencies]
+cublas = [
+    { name = "nvidia-cublas-cu12", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+cudart = [
+    { name = "nvidia-cuda-runtime-cu12", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+cufft = [
+    { name = "nvidia-cufft-cu12", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+cufile = [
+    { name = "nvidia-cufile-cu12", marker = "sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+cupti = [
+    { name = "nvidia-cuda-cupti-cu12", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+curand = [
+    { name = "nvidia-curand-cu12", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+cusolver = [
+    { name = "nvidia-cusolver-cu12", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+cusparse = [
+    { name = "nvidia-cusparse-cu12", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+nvjitlink = [
+    { name = "nvidia-nvjitlink-cu12", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+nvrtc = [
+    { name = "nvidia-cuda-nvrtc-cu12", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+nvtx = [
+    { name = "nvidia-nvtx-cu12", marker = "(sys_platform == 'linux' or sys_platform == 'win32') and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+
+[[package]]
+name = "cuda-toolkit"
+version = "13.2.2"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3d/62/854e4a141f5e87e5425513bad2a742a6260acfe06ef148001b5362148f31/cuda_toolkit-13.2.2-py2.py3-none-any.whl", hash = "sha256:d12edc1aad1356236a2ee10c0d794b1aff5d3e79bfeca54867c3bb8e5afd87b0", size = 2607, upload-time = "2026-07-16T10:13:01.07Z" },
+]
+
+[package.optional-dependencies]
+cudart = [
+    { name = "nvidia-cuda-runtime", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+cufft = [
+    { name = "nvidia-cufft", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+cufile = [
+    { name = "nvidia-cufile", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+cupti = [
+    { name = "nvidia-cuda-cupti", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+cusparse = [
+    { name = "nvidia-cusparse", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+nvjitlink = [
+    { name = "nvidia-nvjitlink", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+nvrtc = [
+    { name = "nvidia-cuda-nvrtc", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+nvtx = [
+    { name = "nvidia-nvtx", marker = "(platform_machine == 'aarch64' or platform_machine == 'x86_64') and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or platform_machine == 'AMD64' and sys_platform == 'win32' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
 ]
 
 [[package]]
@@ -434,6 +587,20 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/b2/9d/c3b43da9515bd270df0f80548d9944e389870713cc1fe2b8fb35fe2bcefd/docstring_parser-0.17.0.tar.gz", hash = "sha256:583de4a309722b3315439bb31d64ba3eebada841f2e2cee23b99df001434c912", size = 27442, upload-time = "2025-07-21T07:35:01.868Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/55/e2/2537ebcff11c1ee1ff17d8d0b6f4db75873e3b0fb32c2d4a2ee31ecb310a/docstring_parser-0.17.0-py3-none-any.whl", hash = "sha256:cf2569abd23dce8099b300f9b4fa8191e9582dda731fd533daf54c4551658708", size = 36896, upload-time = "2025-07-21T07:35:00.684Z" },
+]
+
+[[package]]
+name = "dpcpp-cpp-rt"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-opencl-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-openmp", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-sycl-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/de/47/ff9c0efa790d3d58e776a43726db8118f26c80e91b191d29bb7091dca7d3/dpcpp_cpp_rt-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:aa614528b93506075eac5d5c0f1eae74e29559156d2633bf2b091059f766c812", size = 28739, upload-time = "2026-10-16T12:34:54.913Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/16/62036e0ed874eee531cf501be46b452cc83f5dd5566155a3cd3a0f9e6f83/dpcpp_cpp_rt-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:83dceab0d1245f40e96e61d046912d2d4ddd083645473ac00f9d5f363b2543d5", size = 58376, upload-time = "2026-10-16T12:31:54.762Z" },
 ]
 
 [[package]]
@@ -457,8 +624,19 @@ dependencies = [
     { name = "openai" },
     { name = "polars" },
     { name = "sentence-transformers" },
-    { name = "torch", version = "2.10.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'win32'" },
-    { name = "torch", version = "2.11.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "sys_platform == 'win32'" },
+]
+
+[package.optional-dependencies]
+cpu = [
+    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+cuda = [
+    { name = "torch", version = "2.11.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" } },
+]
+xpu = [
+    { name = "torch", version = "2.16.0+xpu", source = { registry = "https://download.pytorch.org/whl/xpu" } },
+    { name = "triton-xpu", marker = "sys_platform == 'linux'" },
 ]
 
 [package.metadata]
@@ -470,9 +648,12 @@ requires-dist = [
     { name = "openai", specifier = ">=2.21.0" },
     { name = "polars", specifier = ">=1.38.1" },
     { name = "sentence-transformers", specifier = ">=5.2.3" },
-    { name = "torch", marker = "sys_platform != 'win32'", specifier = ">=2.7.0" },
-    { name = "torch", marker = "sys_platform == 'win32'", specifier = ">=2.7.0", index = "https://download.pytorch.org/whl/cu128" },
+    { name = "torch", marker = "extra == 'cpu'", specifier = ">=2.7.0", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "embeddings-llm-inference", extra = "cpu" } },
+    { name = "torch", marker = "extra == 'cuda'", specifier = ">=2.7.0", index = "https://download.pytorch.org/whl/cu128", conflict = { package = "embeddings-llm-inference", extra = "cuda" } },
+    { name = "torch", marker = "extra == 'xpu'", specifier = ">=2.7.0", index = "https://download.pytorch.org/whl/xpu", conflict = { package = "embeddings-llm-inference", extra = "xpu" } },
+    { name = "triton-xpu", marker = "sys_platform == 'linux' and extra == 'xpu'", index = "https://download.pytorch.org/whl/xpu", conflict = { package = "embeddings-llm-inference", extra = "xpu" } },
 ]
+provides-extras = ["cuda", "xpu", "cpu"]
 
 [[package]]
 name = "filelock"
@@ -740,6 +921,87 @@ wheels = [
 ]
 
 [[package]]
+name = "intel-cmplr-lib-rt"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7a/60/c9232e85f37a7f9e40d800679341b27eae240e4992221b861e0f3882d109/intel_cmplr_lib_rt-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:9f713083073a820d2496a6da8e8d4f3482aba6640f74521d25ea48dcebe72748", size = 41454395, upload-time = "2026-10-16T12:34:57.526Z" },
+    { url = "https://files.pythonhosted.org/packages/60/d3/3be0c4a92a90e839dbff94052228fc11fad3ed08b562f236ec8585b297ec/intel_cmplr_lib_rt-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:bfeec6a2a1f032a36490cc46cb1d566813fd75fd9e068b80f231043abfb4dc98", size = 16196984, upload-time = "2026-10-16T12:31:57.422Z" },
+]
+
+[[package]]
+name = "intel-cmplr-lib-ur"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "umf", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f3/5b/10acaa79feeae68db3ee7e1e712cb007c665b05000c71a7e7afdab1750e6/intel_cmplr_lib_ur-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:0d0a5099aa2e1e38375b509c2a8182e719ed74aa656b2a800ddf6cfbd3384b80", size = 33070367, upload-time = "2026-10-16T12:35:00.896Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/25/546c8f9d6e4d9501e848d352ecac99dc79e4bf41badc8ef1a2db6402637b/intel_cmplr_lib_ur-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:5bbf5f18ed13c801895d6f5fc40f0ef356344345b84c3bf29cc7b57bd3df9362", size = 672060, upload-time = "2026-10-16T12:32:00.153Z" },
+]
+
+[[package]]
+name = "intel-cmplr-lic-rt"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/72/d6/58dcf2e05d7978d6786d61581ff85ff2559965a53dbc9f847223678b944d/intel_cmplr_lic_rt-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:402d9bc7fd418ab2df7a75b0545cf447bb52e02bedf4e3af0e7d5809b66d749d", size = 18913, upload-time = "2026-10-16T12:35:03.481Z" },
+    { url = "https://files.pythonhosted.org/packages/8a/62/617389f41eaac187d2b55bc1849b7a873e0f3f19b80e83d6952875c0c69f/intel_cmplr_lic_rt-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:3941f1f6ace10167fd90f282f709af2e426fff29d5ca13c1ff10beb05aa86d79", size = 49550, upload-time = "2026-10-16T12:32:01.828Z" },
+]
+
+[[package]]
+name = "intel-opencl-rt"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-cmplr-lic-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "tbb", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b9/ae/f011c86c610c631624d7caec75020d307080ddb0815d286b597b17e4e6e2/intel_opencl_rt-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:6b6215a420598b4999ee01caca6d5cbe106aa4155c46c52377619c5aafce9f67", size = 224964968, upload-time = "2026-10-16T12:35:11.966Z" },
+    { url = "https://files.pythonhosted.org/packages/55/3f/23cd4bbbee1702dc2187bc9bc81beb47d3240a68e72e322dc3226f6b3a7c/intel_opencl_rt-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:c900767f22f2dc2b3e67b8a8f54c7a608f367949c12ee8afce729b35cb19f243", size = 119327187, upload-time = "2026-10-16T12:32:09.307Z" },
+]
+
+[[package]]
+name = "intel-openmp"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-cmplr-lib-ur", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/79/fd/8c80ef4b540e62761bb62b6bde10c17339218f6a25e27aedac816ac5c4c1/intel_openmp-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:2308a1a3e74718a9cd8cccf218c34d8cd80b43d3b89dfbb01b38dee205c50980", size = 50322489, upload-time = "2026-10-16T12:35:17.817Z" },
+    { url = "https://files.pythonhosted.org/packages/cd/81/3014f8c74e15bbea3de37e12ef43ea8df8fac498378162d1a89f28236398/intel_openmp-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:0fcd60701d6dcf8f17cd40c9733d7046ff3b82921a0a039bea2e6a68fb12c152", size = 23199644, upload-time = "2026-10-16T12:32:13.886Z" },
+]
+
+[[package]]
+name = "intel-pti"
+version = "1.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2d/28/c11373a7c993a08736629fb6790ba87a23a2cb44a825133c7b2eac860992/intel_pti-1.2.1-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:2006e55bdffc0e37f0c9fb68fef8f3e4f86dd001796bce1eec68332d799c8dee", size = 1750158, upload-time = "2026-10-29T09:14:25.798Z" },
+    { url = "https://files.pythonhosted.org/packages/11/47/c87980461c1cd294ab0d35427314c5f96e090a8c3a0480246c923ec6139d/intel_pti-1.2.1-py2.py3-none-win_amd64.whl", hash = "sha256:fe09facac283db7e48fc2c570629f7f6db77e59d36be35be3edaf8d8fe3f505a", size = 787657, upload-time = "2026-11-02T11:44:38.275Z" },
+]
+
+[[package]]
+name = "intel-sycl-rt"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-cmplr-lib-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-cmplr-lib-ur", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-cmplr-lic-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/2d/e4/d00d83c95510bbf3837f956d1ad61245a5ca533bd1a84b176b789cb1e558/intel_sycl_rt-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:ad920da1ffcb43edbc03422a7c85094997e6d578f9ab534743442af70bcbfaa1", size = 172457265, upload-time = "2026-10-16T12:35:24.386Z" },
+    { url = "https://files.pythonhosted.org/packages/51/db/4d3a99cfb75f7f9f671979f4fea41629be06a77fef55c3c811970a8698e1/intel_sycl_rt-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:16533cb8a6bc10f884201b354b8d167b041af42eeff06cc3f5af0a025bc8bac7", size = 75001270, upload-time = "2026-10-16T12:32:18.844Z" },
+]
+
+[[package]]
 name = "jinja2"
 version = "3.1.6"
 source = { registry = "https://pypi.org/simple" }
@@ -960,6 +1222,19 @@ wheels = [
 ]
 
 [[package]]
+name = "mkl"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-openmp", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "tbb", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/dc/51/3447e212ae3b09f3da7f0ae1b834aa452b8114cfffbb7a8f702715cb3706/mkl-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:eaab1875ce9f47ab3c66d5632cef06baf768c05781f2f28847bdbc4343500ed7", size = 221067932, upload-time = "2026-10-16T12:37:17.127Z" },
+    { url = "https://files.pythonhosted.org/packages/31/bc/0e8380d982d353bad1f01d4828830563e53d309eeb38d5be3d6f519d83cb/mkl-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:5f2c187f0dda47efa19c1922cb3c8815924b8e5ed1613d28a3a69ec2327d4045", size = 185172289, upload-time = "2026-10-16T12:33:55.113Z" },
+]
+
+[[package]]
 name = "mmh3"
 version = "5.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1037,6 +1312,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/44/1c/ccf35892684d3a408202e296e56843743e0b4fb1629e59432ea88cdb3909/mmh3-5.2.0-cp314-cp314t-win32.whl", hash = "sha256:6d541038b3fc360ec538fc116de87462627944765a6750308118f8b509a8eec7", size = 41970, upload-time = "2025-07-29T07:43:27.666Z" },
     { url = "https://files.pythonhosted.org/packages/75/b2/b9e4f1e5adb5e21eb104588fcee2cd1eaa8308255173481427d5ecc4284e/mmh3-5.2.0-cp314-cp314t-win_amd64.whl", hash = "sha256:e912b19cf2378f2967d0c08e86ff4c6c360129887f678e27e4dde970d21b3f4d", size = 43063, upload-time = "2025-07-29T07:43:28.582Z" },
     { url = "https://files.pythonhosted.org/packages/6a/fc/0e61d9a4e29c8679356795a40e48f647b4aad58d71bfc969f0f8f56fb912/mmh3-5.2.0-cp314-cp314t-win_arm64.whl", hash = "sha256:e7884931fe5e788163e7b3c511614130c2c59feffdc21112290a194487efb2e9", size = 40455, upload-time = "2025-07-29T07:43:29.563Z" },
+]
+
+[[package]]
+name = "modified-libfabric"
+version = "2.6.13"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ef/a5/42422c5493b33c0513af3da759374ed4ee6a9bf1481809e20aad30050d24/modified_libfabric-2.6.13-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:7d40b301de67864da2473635adf59ab3ab9b1b898daf90271686fcdc1d46ad9a", size = 6003215, upload-time = "2026-10-30T18:54:44.341Z" },
+    { url = "https://files.pythonhosted.org/packages/32/eb/f83fca177422c77296f9c127a959da225adf37220677fb7294f9ad1adda2/modified_libfabric-2.6.13-py2.py3-none-win_amd64.whl", hash = "sha256:f96bc2f1b33967d2d9941e88c450f564c0b0fa2cecb8e8ed3870739c5f49780e", size = 665638, upload-time = "2026-10-30T18:55:02.737Z" },
 ]
 
 [[package]]
@@ -1128,11 +1412,46 @@ wheels = [
 ]
 
 [[package]]
+name = "nvidia-cublas"
+version = "13.4.3.11"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-cuda-nvrtc", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/87/a1/539b16c54e3f0d15e4739ac4e2855fe022b370d963dd1e3264992353e5d9/nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:6dcd22a3f6e7feaef1a22bfa98faa101c85673b4986926064f1c220437ea038e", size = 513053856, upload-time = "2026-10-28T16:04:38.534Z" },
+    { url = "https://files.pythonhosted.org/packages/42/4c/88be5ab23a60197dce6c4af7098be80fde0bbd146186d4908e50cc5823ab/nvidia_cublas-13.4.3.11-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:56682374ec2a1c386b20308a834ebb346c438db29db143e6e75b70b1b0009eea", size = 404880902, upload-time = "2026-10-28T16:05:56.301Z" },
+]
+
+[[package]]
 name = "nvidia-cublas-cu12"
 version = "12.8.4.1"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/29/99/db44d685f0e257ff0e213ade1964fc459b4a690a73293220e98feb3307cf/nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:b86f6dd8935884615a0683b663891d43781b819ac4f2ba2b0c9604676af346d0", size = 590537124, upload-time = "2025-03-07T01:43:53.556Z" },
     { url = "https://files.pythonhosted.org/packages/dc/61/e24b560ab2e2eaeb3c839129175fb330dfcfc29e5203196e5541a4c44682/nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:8ac4e771d5a348c551b2a426eda6193c19aa630236b418086020df5ba9667142", size = 594346921, upload-time = "2025-03-07T01:44:31.254Z" },
+    { url = "https://files.pythonhosted.org/packages/70/61/7d7b3c70186fb651d0fbd35b01dbfc8e755f69fd58f817f3d0f642df20c3/nvidia_cublas_cu12-12.8.4.1-py3-none-win_amd64.whl", hash = "sha256:47e9b82132fa8d2b4944e708049229601448aaad7e6f296f630f2d1a32de35af", size = 567544208, upload-time = "2025-03-07T01:53:30.535Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-cccl"
+version = "13.3.5.0.6"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/81/dc/9a056ef9bd05c55ddaed3afce160702e4ce8303b9ec1b38066044c18dcd2/nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:6f30b8076b3e69951c459c94ae190bde51924b320076ebaec376d36848b4c76e", size = 4113650, upload-time = "2026-11-04T23:21:46.803Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/7e/4aa67cca14e0558b5a151a692f5ffe609930cdfc20d16c7a584de68424d4/nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:d5230098fa2df5021e1a00c0c4eee41797671a91119d31e892463e5ccf3ee326", size = 4113651, upload-time = "2026-11-04T23:21:54.262Z" },
+    { url = "https://files.pythonhosted.org/packages/6e/36/cda28cc973cc31c710d83256cc5b225922a04e3a361fa1a19c166206f805/nvidia_cuda_cccl-13.3.5.0.6-py3-none-win_amd64.whl", hash = "sha256:6e1f96b71d582171cebd9ae1d7ffbfc726e112a0a41aef77b9ead500aad7e0a2", size = 4113630, upload-time = "2026-11-04T23:34:33.947Z" },
+    { url = "https://files.pythonhosted.org/packages/05/97/d71b6887711e37f19fbb22b624f412fcf226188b194cc1df5c48d6c61f2d/nvidia_cuda_cccl-13.3.5.0.6-py3-none-win_arm64.whl", hash = "sha256:a729999ca75633c6e2c7f48804fa982e00d75e5416284d010fadf82646c1d854", size = 4120910, upload-time = "2026-11-04T23:39:29.265Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-cupti"
+version = "13.2.86"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e1/ab/52414925ea803a5f86b994ae97d951e5943ed27a6f1da4a5c4ac09e308af/nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_aarch64.whl", hash = "sha256:d9a5c133f73fcb9013f3ada0da6fb54d4117618d81f3f5a0419417ea6ee829d4", size = 11760263, upload-time = "2026-07-16T09:35:34.643Z" },
+    { url = "https://files.pythonhosted.org/packages/b4/76/a10d9fb5d9a0e46d5f95e5520bd1b2d8ad22a9c0a09d2f8c20c5ee842a96/nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl", hash = "sha256:8fa29f15dd8336181f961764d9d95236fc6b931dd0c8fcf8cd70aab0c310b586", size = 11988600, upload-time = "2026-07-16T09:36:06.061Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/7a/7dadeb6faa141c07e608d9ed1dcb355c97b11b42f61106e41937e10da643/nvidia_cuda_cupti-13.2.86-py3-none-win_amd64.whl", hash = "sha256:10837e2910753a7726c0243aa113e2bd65c0edee6f6f3e097db1757a8eac2c9e", size = 8175943, upload-time = "2026-07-16T10:00:42.314Z" },
 ]
 
 [[package]]
@@ -1140,7 +1459,19 @@ name = "nvidia-cuda-cupti-cu12"
 version = "12.8.90"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/d5/1f/b3bd73445e5cb342727fd24fe1f7b748f690b460acadc27ea22f904502c8/nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:4412396548808ddfed3f17a467b104ba7751e6b58678a4b840675c56d21cf7ed", size = 9533318, upload-time = "2025-03-07T01:40:10.421Z" },
     { url = "https://files.pythonhosted.org/packages/f8/02/2adcaa145158bf1a8295d83591d22e4103dbfd821bcaf6f3f53151ca4ffa/nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ea0cb07ebda26bb9b29ba82cda34849e73c166c18162d3913575b0c9db9a6182", size = 10248621, upload-time = "2025-03-07T01:40:21.213Z" },
+    { url = "https://files.pythonhosted.org/packages/41/bc/83f5426095d93694ae39fe1311431b5d5a9bb82e48bf0dd8e19be2765942/nvidia_cuda_cupti_cu12-12.8.90-py3-none-win_amd64.whl", hash = "sha256:bb479dcdf7e6d4f8b0b01b115260399bf34154a1a2e9fe11c85c517d87efd98e", size = 7015759, upload-time = "2025-03-07T01:51:11.355Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-nvrtc"
+version = "13.2.86"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1e/39/c58835ec8392a91b8d7bad83760eafc3085f64788b722ec2b44a27b3ca3e/nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:8111c5130e967b78222ea2124145f8efe9ce201b752b2579a2513100a53be1c5", size = 47018468, upload-time = "2026-07-16T09:40:35.085Z" },
+    { url = "https://files.pythonhosted.org/packages/13/95/029e91026e1d378cba9fb2cdb62394bb15d06de7586bab73d76397df6b7f/nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1e5d7b411a2eb83f5c71c98d58133a763fc9fa86a4241ee320c5c4782d9ad1fd", size = 44755454, upload-time = "2026-07-16T09:39:59.909Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/4e/2a19f2aa79ffc822c0d2be7c161fcac5a8b43aebd554c79ff982bb44071e/nvidia_cuda_nvrtc-13.2.86-py3-none-win_amd64.whl", hash = "sha256:bf070582c2d8b03f681cea8d34a9de900d808607deb813a826ecb3a585606f9a", size = 40818138, upload-time = "2026-07-16T10:02:27.876Z" },
 ]
 
 [[package]]
@@ -1149,6 +1480,18 @@ version = "12.8.93"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/05/6b/32f747947df2da6994e999492ab306a903659555dddc0fbdeb9d71f75e52/nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:a7756528852ef889772a84c6cd89d41dfa74667e24cca16bb31f8f061e3e9994", size = 88040029, upload-time = "2025-03-07T01:42:13.562Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/d1/e50d0acaab360482034b84b6e27ee83c6738f7d32182b987f9c7a4e32962/nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:fc1fec1e1637854b4c0a65fb9a8346b51dd9ee69e61ebaccc82058441f15bce8", size = 43106076, upload-time = "2025-03-07T01:41:59.817Z" },
+    { url = "https://files.pythonhosted.org/packages/45/51/52a3d84baa2136cc8df15500ad731d74d3a1114d4c123e043cb608d4a32b/nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-win_amd64.whl", hash = "sha256:7a4b6b2904850fe78e0bd179c4b655c404d4bb799ef03ddc60804247099ae909", size = 73586838, upload-time = "2025-03-07T01:52:13.483Z" },
+]
+
+[[package]]
+name = "nvidia-cuda-runtime"
+version = "13.2.86"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/89/d4/fa981071e3d9f29158ca16c69ee617831cd6df4dd47024149c16eec717f8/nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:37844957894bfdecf90243568d21a2cb251b66106915b71459a23c8e6ef2da69", size = 2341433, upload-time = "2026-07-16T09:33:00.116Z" },
+    { url = "https://files.pythonhosted.org/packages/70/c6/8f8c5e893d183082ea78f973aebc7ebc845ee219d68bddac73b0f62490fe/nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:3498247680dfddce31bad102af7e3e26fc795342a3cac64722bb0fa95e7f60f0", size = 2323576, upload-time = "2026-07-16T09:33:28.652Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/7f/0849696e8ea074fd6c30864a235ab232683c71cb8e6a88186d48fc62120f/nvidia_cuda_runtime-13.2.86-py3-none-win_amd64.whl", hash = "sha256:b26f5dd86e67f0eb404ae679185e1c49fe546fa9a47b32dee31312f65ccfe764", size = 3154679, upload-time = "2026-07-16T10:00:09.778Z" },
 ]
 
 [[package]]
@@ -1156,18 +1499,49 @@ name = "nvidia-cuda-runtime-cu12"
 version = "12.8.90"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/7c/75/f865a3b236e4647605ea34cc450900854ba123834a5f1598e160b9530c3a/nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:52bf7bbee900262ffefe5e9d5a2a69a30d97e2bc5bb6cc866688caa976966e3d", size = 965265, upload-time = "2025-03-07T01:39:43.533Z" },
     { url = "https://files.pythonhosted.org/packages/0d/9b/a997b638fcd068ad6e4d53b8551a7d30fe8b404d6f1804abf1df69838932/nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:adade8dcbd0edf427b7204d480d6066d33902cab2a4707dcfc48a2d0fd44ab90", size = 954765, upload-time = "2025-03-07T01:40:01.615Z" },
+    { url = "https://files.pythonhosted.org/packages/30/a5/a515b7600ad361ea14bfa13fb4d6687abf500adc270f19e89849c0590492/nvidia_cuda_runtime_cu12-12.8.90-py3-none-win_amd64.whl", hash = "sha256:c0c6027f01505bfed6c3b21ec546f69c687689aad5f1a377554bc6ca4aa993a8", size = 944318, upload-time = "2025-03-07T01:51:01.794Z" },
 ]
 
 [[package]]
 name = "nvidia-cudnn-cu12"
-version = "9.10.2.21"
+version = "9.19.0.56"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12", marker = "sys_platform != 'win32'" },
+    { name = "nvidia-cublas-cu12", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ba/51/e123d997aa098c61d029f76663dedbfb9bc8dcf8c60cbd6adbe42f76d049/nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:949452be657fa16687d0930933f032835951ef0892b37d2d53824d1a84dc97a8", size = 706758467, upload-time = "2025-06-06T21:54:08.597Z" },
+    { url = "https://files.pythonhosted.org/packages/09/b8/277c51962ee46fa3e5b203ac5f76107c650f781d6891e681e28e6f3e9fe6/nvidia_cudnn_cu12-9.19.0.56-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:08caaf27fe556aca82a3ee3b5aa49a77e7de0cfcb7ff4e5c29da426387a8267e", size = 656910700, upload-time = "2026-02-03T20:40:25.508Z" },
+    { url = "https://files.pythonhosted.org/packages/c5/41/65225d42fba06fb3dd3972485ea258e7dd07a40d6e01c95da6766ad87354/nvidia_cudnn_cu12-9.19.0.56-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:ac6ad90a075bb33a94f2b4cf4622eac13dd4dc65cf6dd9c7572a318516a36625", size = 657906812, upload-time = "2026-02-03T20:44:12.638Z" },
+    { url = "https://files.pythonhosted.org/packages/a7/a5/48f07449fc9c6cc146dcafe6149fa5d69630137d2ec5b7d9e09f255fadd7/nvidia_cudnn_cu12-9.19.0.56-py3-none-win_amd64.whl", hash = "sha256:cec70596b9ce878fab83810c3f5a2e606d35f510e5fee579759e4cbc68a23750", size = 644003014, upload-time = "2026-02-03T20:46:25.768Z" },
+]
+
+[[package]]
+name = "nvidia-cudnn-cu13"
+version = "9.28.1.4"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-cublas", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/08/b2/e50ec98e7d746d194aafab84dfb5a49b29ba1934441ddc613833ea0bdac7/nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:759b6a4919951ed8ec603dec97b96f6a6396c8269b95b3d345526e2471fb433d", size = 597008823, upload-time = "2026-11-06T21:49:26.555Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/6f/94535c450d44a68ef0b43d7a5e54c0e5ecda2ca3db7daec5d54c8d94e0d8/nvidia_cudnn_cu13-9.28.1.4-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:a54f205b1db1f2895d99f398754db1369816f0569dd459731f925635cf7b65ec", size = 516817937, upload-time = "2026-11-06T21:52:16.695Z" },
+    { url = "https://files.pythonhosted.org/packages/48/9c/26e6bdd31c97c389aa565b49c916be0dec17dd61dad6cd33fee286d1b946/nvidia_cudnn_cu13-9.28.1.4-py3-none-win_amd64.whl", hash = "sha256:73d874c6bd8a1c75ca040228f77c4e163efe9bab3b65bd85914e2b7334ac68ee", size = 407065099, upload-time = "2026-11-06T21:55:30.291Z" },
+    { url = "https://files.pythonhosted.org/packages/de/d9/54af2f4d84ce20ff563851ecb27ea36eadc911f7b9b6f624c4f9f05eb67c/nvidia_cudnn_cu13-9.28.1.4-py3-none-win_arm64.whl", hash = "sha256:2ad4c2092cc6c2069986898a2758f5501a2ad77ba6142f7c236fb8d765a6d6cf", size = 258520920, upload-time = "2026-11-06T21:53:45.379Z" },
+]
+
+[[package]]
+name = "nvidia-cufft"
+version = "12.2.0.57"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-nvjitlink", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/07/8d/f650e6d527f9d22b5ded906c000eaebb037721c06d4ecd906df62f300979/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1ed438568ae1088ba2c25789d10205d4104b8b140b7bd942e39a787947a0fb74", size = 218244742, upload-time = "2026-07-16T09:47:08.76Z" },
+    { url = "https://files.pythonhosted.org/packages/41/28/868ed0c6ade5e6a75b25166b3cf191f4a2ff58ad618c1e40befb776c97c5/nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:34da27fadf3979b0b042c43823f0530be8408b86df31ee0108e1ca0b621d4ef6", size = 218258101, upload-time = "2026-07-16T09:47:50.978Z" },
+    { url = "https://files.pythonhosted.org/packages/b2/48/4a943a66093ec0e9e077bf584462d35d9feed297a76078a78582841985f2/nvidia_cufft-12.2.0.57-py3-none-win_amd64.whl", hash = "sha256:89b78b2b60d6ca1fb7dab7d1a4af135d69d586d18a216ca84e51db5901cd41d0", size = 217463602, upload-time = "2026-07-16T10:06:13.575Z" },
 ]
 
 [[package]]
@@ -1175,10 +1549,21 @@ name = "nvidia-cufft-cu12"
 version = "11.3.3.83"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", marker = "sys_platform != 'win32'" },
+    { name = "nvidia-nvjitlink-cu12", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/bc/7771846d3a0272026c416fbb7e5f4c1f146d6d80704534d0b187dd6f4800/nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:848ef7224d6305cdb2a4df928759dca7b1201874787083b6e7550dd6765ce69a", size = 193109211, upload-time = "2025-03-07T01:44:56.873Z" },
     { url = "https://files.pythonhosted.org/packages/1f/13/ee4e00f30e676b66ae65b4f08cb5bcbb8392c03f54f2d5413ea99a5d1c80/nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:4d2dd21ec0b88cf61b62e6b43564355e5222e4a3fb394cac0db101f2dd0d4f74", size = 193118695, upload-time = "2025-03-07T01:45:27.821Z" },
+    { url = "https://files.pythonhosted.org/packages/7d/ec/ce1629f1e478bb5ccd208986b5f9e0316a78538dd6ab1d0484f012f8e2a1/nvidia_cufft_cu12-11.3.3.83-py3-none-win_amd64.whl", hash = "sha256:7a64a98ef2a7c47f905aaf8931b69a3a43f27c55530c698bb2ed7c75c0b42cb7", size = 192216559, upload-time = "2025-03-07T01:53:57.106Z" },
+]
+
+[[package]]
+name = "nvidia-cufile"
+version = "1.17.1.22"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/fe/fd/4b4157512a131a51e1514d40d0199b1c5b7b10c6856db274ff22e5fe15be/nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:bec33d7f1f12691dce330275246587569c2ed90b1ce43b0f94b3e1ce9268744b", size = 1226736, upload-time = "2026-04-13T09:52:40.142Z" },
+    { url = "https://files.pythonhosted.org/packages/23/c5/661a73a9042fc5f81cdd5fe6e89f4170b3b33f7962e709987e2b5e5f1381/nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:87feaf8c3ad20d3d03a01933181801ff6892bace5c8f0b1e4b48f319d3e62d36", size = 1387670, upload-time = "2026-04-13T09:52:57.783Z" },
 ]
 
 [[package]]
@@ -1187,6 +1572,7 @@ version = "1.13.1.3"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bb/fe/1bcba1dfbfb8d01be8d93f07bfc502c93fa23afa6fd5ab3fc7c1df71038a/nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:1d069003be650e131b21c932ec3d8969c1715379251f8d23a1860554b1cb24fc", size = 1197834, upload-time = "2025-03-07T01:45:50.723Z" },
+    { url = "https://files.pythonhosted.org/packages/1e/f5/5607710447a6fe9fd9b3283956fceeee8a06cda1d2f56ce31371f595db2a/nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:4beb6d4cce47c1a0f1013d72e02b0994730359e17801d395bdcbf20cfb3bb00a", size = 1120705, upload-time = "2025-03-07T01:45:41.434Z" },
 ]
 
 [[package]]
@@ -1194,7 +1580,24 @@ name = "nvidia-curand-cu12"
 version = "10.3.9.90"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/45/5e/92aa15eca622a388b80fbf8375d4760738df6285b1e92c43d37390a33a9a/nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:dfab99248034673b779bc6decafdc3404a8a6f502462201f2f31f11354204acd", size = 63625754, upload-time = "2025-03-07T01:46:10.735Z" },
     { url = "https://files.pythonhosted.org/packages/fb/aa/6584b56dc84ebe9cf93226a5cde4d99080c8e90ab40f0c27bda7a0f29aa1/nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:b32331d4f4df5d6eefa0554c565b626c7216f87a06a4f56fab27c3b68a830ec9", size = 63619976, upload-time = "2025-03-07T01:46:23.323Z" },
+    { url = "https://files.pythonhosted.org/packages/b9/75/70c05b2f3ed5be3bb30b7102b6eb78e100da4bbf6944fd6725c012831cab/nvidia_curand_cu12-10.3.9.90-py3-none-win_amd64.whl", hash = "sha256:f149a8ca457277da854f89cf282d6ef43176861926c7ac85b2a0fbd237c587ec", size = 62765309, upload-time = "2025-03-07T01:54:20.478Z" },
+]
+
+[[package]]
+name = "nvidia-cusolver"
+version = "12.2.0.11"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-cublas", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-cusparse", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-nvjitlink", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/df/9e6b603f1d64040ce3e076e9bce1b78e2d588d0aabc9783f351cecd861ab/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:8be097fca28de6be0990ab216ee9b804dd51077e1d1d83acf6c9850650bdc64d", size = 250383075, upload-time = "2026-07-16T09:50:16.355Z" },
+    { url = "https://files.pythonhosted.org/packages/e4/a4/90f7ade9992190788658c3c285f196fdb9bcc3a5bb93a325c245121d22fd/nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:fab5778f6769947389a1a6abc07e635576825a08c0ffc68c3ae7f1392c794b42", size = 227913465, upload-time = "2026-07-16T09:50:56.976Z" },
+    { url = "https://files.pythonhosted.org/packages/02/12/c5c52523ec7970b193837b79f4b892122c24dc5ee5a6b1fae26dae1a31ca/nvidia_cusolver-12.2.0.11-py3-none-win_amd64.whl", hash = "sha256:364511c9974ef1fcde2ca197caebfe0994ece2cb33bc27117eeb88b8cee5c46d", size = 217690140, upload-time = "2026-07-16T10:07:33.457Z" },
 ]
 
 [[package]]
@@ -1202,12 +1605,27 @@ name = "nvidia-cusolver-cu12"
 version = "11.7.3.90"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-cublas-cu12", marker = "sys_platform != 'win32'" },
-    { name = "nvidia-cusparse-cu12", marker = "sys_platform != 'win32'" },
-    { name = "nvidia-nvjitlink-cu12", marker = "sys_platform != 'win32'" },
+    { name = "nvidia-cublas-cu12", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
+    { name = "nvidia-cusparse-cu12", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
+    { name = "nvidia-nvjitlink-cu12", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/c8/32/f7cd6ce8a7690544d084ea21c26e910a97e077c9b7f07bf5de623ee19981/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:db9ed69dbef9715071232caa9b69c52ac7de3a95773c2db65bdba85916e4e5c0", size = 267229841, upload-time = "2025-03-07T01:46:54.356Z" },
     { url = "https://files.pythonhosted.org/packages/85/48/9a13d2975803e8cf2777d5ed57b87a0b6ca2cc795f9a4f59796a910bfb80/nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:4376c11ad263152bd50ea295c05370360776f8c3427b30991df774f9fb26c450", size = 267506905, upload-time = "2025-03-07T01:47:16.273Z" },
+    { url = "https://files.pythonhosted.org/packages/13/c0/76ca8551b8a84146ffa189fec81c26d04adba4bc0dbe09cd6e6fd9b7de04/nvidia_cusolver_cu12-11.7.3.90-py3-none-win_amd64.whl", hash = "sha256:4a550db115fcabc4d495eb7d39ac8b58d4ab5d8e63274d3754df1c0ad6a22d34", size = 256720438, upload-time = "2025-03-07T01:54:39.898Z" },
+]
+
+[[package]]
+name = "nvidia-cusparse"
+version = "12.7.10.12"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-nvjitlink", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/60/35/abbd278fb6d039fcfb5175efa10a21007a11878bec59920d84854b47d766/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:597eff2cd83e3ab1d1e3a0dce9c9c879d77cf64ec2659bfdb5af6a5d02e7aaa9", size = 169043093, upload-time = "2026-07-16T09:51:37.058Z" },
+    { url = "https://files.pythonhosted.org/packages/bc/46/3a9700cc13f30c9279af9a862363535c814fa27597199b21fd93cad66237/nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:25907c75e4db1581685f06f61cc6cdecc04611765516a52373e0a18ebd69fa00", size = 150999307, upload-time = "2026-07-16T09:52:17.727Z" },
+    { url = "https://files.pythonhosted.org/packages/2c/28/355676e73dd07d1a41cc33904a8b4fbb22b6fe97662e5ec47c535fe7e9e3/nvidia_cusparse-12.7.10.12-py3-none-win_amd64.whl", hash = "sha256:6b1e82056a0865c5b4f5da6adbebb15244e9a2b8aeea0838a9cf725e16523c53", size = 149276551, upload-time = "2026-07-16T10:08:16.871Z" },
 ]
 
 [[package]]
@@ -1215,10 +1633,12 @@ name = "nvidia-cusparse-cu12"
 version = "12.5.8.93"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "nvidia-nvjitlink-cu12", marker = "sys_platform != 'win32'" },
+    { name = "nvidia-nvjitlink-cu12", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
 ]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/bc/f7/cd777c4109681367721b00a106f491e0d0d15cfa1fd59672ce580ce42a97/nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:9b6c161cb130be1a07a27ea6923df8141f3c295852f4b260c65f18f3e0a091dc", size = 288117129, upload-time = "2025-03-07T01:47:40.407Z" },
     { url = "https://files.pythonhosted.org/packages/c2/f5/e1854cb2f2bcd4280c44736c93550cc300ff4b8c95ebe370d0aa7d2b473d/nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:1ec05d76bbbd8b61b06a80e1eaf8cf4959c3d4ce8e711b65ebd0443bb0ebb13b", size = 288216466, upload-time = "2025-03-07T01:48:13.779Z" },
+    { url = "https://files.pythonhosted.org/packages/62/07/f3b2ad63f8e3d257a599f422ae34eb565e70c41031aecefa3d18b62cabd1/nvidia_cusparse_cu12-12.5.8.93-py3-none-win_amd64.whl", hash = "sha256:9a33604331cb2cac199f2e7f5104dfbb8a5a898c367a53dfda9ff2acb6b6b4dd", size = 284937404, upload-time = "2025-03-07T01:55:07.742Z" },
 ]
 
 [[package]]
@@ -1226,15 +1646,48 @@ name = "nvidia-cusparselt-cu12"
 version = "0.7.1"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/73/b9/598f6ff36faaece4b3c50d26f50e38661499ff34346f00e057760b35cc9d/nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_aarch64.whl", hash = "sha256:8878dce784d0fac90131b6817b607e803c36e629ba34dc5b433471382196b6a5", size = 283835557, upload-time = "2025-02-26T00:16:54.265Z" },
     { url = "https://files.pythonhosted.org/packages/56/79/12978b96bd44274fe38b5dde5cfb660b1d114f70a65ef962bcbbed99b549/nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:f1bb701d6b930d5a7cea44c19ceb973311500847f81b634d802b7b539dc55623", size = 287193691, upload-time = "2025-02-26T00:15:44.104Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/d8/a6b0d0d0c2435e9310f3e2bb0d9c9dd4c33daef86aa5f30b3681defd37ea/nvidia_cusparselt_cu12-0.7.1-py3-none-win_amd64.whl", hash = "sha256:f67fbb5831940ec829c9117b7f33807db9f9678dc2a617fbe781cac17b4e1075", size = 271020911, upload-time = "2025-02-26T00:14:47.204Z" },
+]
+
+[[package]]
+name = "nvidia-cusparselt-cu13"
+version = "0.8.1.post1"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/06/e8/ac5f838daf0c563a1ee988a76f0184cf91c87f89fe41de4de297379e8e16/nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_aarch64.whl", hash = "sha256:a09083b10c1290385107431c834d623580ff53df7dd5acd9b25f724e67fba8bf", size = 221051407, upload-time = "2026-10-21T18:26:07.391Z" },
+    { url = "https://files.pythonhosted.org/packages/eb/4d/84149aecfc0cc3c448e09494ba1a71b1667f3dc4179c79834a3c708046aa/nvidia_cusparselt_cu13-0.8.1.post1-py3-none-manylinux2014_x86_64.whl", hash = "sha256:0dd8522d704f8181f5fa60b14e350495096bc53990749b7685e82262ac53b48c", size = 170148641, upload-time = "2026-10-21T18:26:41.087Z" },
+    { url = "https://files.pythonhosted.org/packages/b9/bd/c0841080fff5a356a16b553c3c2db2db50e69573add84ddf2f6bfccc1536/nvidia_cusparselt_cu13-0.8.1.post1-py3-none-win_amd64.whl", hash = "sha256:5b226f9048b1c3c0c91f11fb7733721b611ff5c4d77b7ee6c578ec12a238cfd9", size = 156885164, upload-time = "2026-10-21T18:27:12.665Z" },
 ]
 
 [[package]]
 name = "nvidia-nccl-cu12"
-version = "2.27.5"
+version = "2.28.9"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6e/89/f7a07dc961b60645dbbf42e80f2bc85ade7feb9a491b11a1e973aa00071f/nvidia_nccl_cu12-2.27.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ad730cf15cb5d25fe849c6e6ca9eb5b76db16a80f13f425ac68d8e2e55624457", size = 322348229, upload-time = "2025-06-26T04:11:28.385Z" },
+    { url = "https://files.pythonhosted.org/packages/08/c4/120d2dfd92dff2c776d68f361ff8705fdea2ca64e20b612fab0fd3f581ac/nvidia_nccl_cu12-2.28.9-py3-none-manylinux_2_18_aarch64.whl", hash = "sha256:50a36e01c4a090b9f9c47d92cec54964de6b9fcb3362d0e19b8ffc6323c21b60", size = 296766525, upload-time = "2025-11-18T05:49:16.094Z" },
+    { url = "https://files.pythonhosted.org/packages/4a/4e/44dbb46b3d1b0ec61afda8e84837870f2f9ace33c564317d59b70bc19d3e/nvidia_nccl_cu12-2.28.9-py3-none-manylinux_2_18_x86_64.whl", hash = "sha256:485776daa8447da5da39681af455aa3b2c2586ddcf4af8772495e7c532c7e5ab", size = 296782137, upload-time = "2025-11-18T05:49:34.248Z" },
+]
+
+[[package]]
+name = "nvidia-nccl-cu13"
+version = "2.32.3"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/58/0a/c29c302036a06d27dd732588f3fd8ee89b1f7b0087e38c668ae7be8ff7b2/nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_aarch64.whl", hash = "sha256:a5bee92b2f4af218c109f8d221c3c9adcc752b94ae0ffcb0ed5abf9341a7724c", size = 305107282, upload-time = "2026-09-22T08:30:28.048Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/29/6b277e63c92d91f9cb4d1a3a554e148983de39d54baa652bb52c798af78e/nvidia_nccl_cu13-2.32.3-py3-none-manylinux_2_27_x86_64.whl", hash = "sha256:1459723080ac889d73a26edfa3e04383a7928ab31ac8f0ec43b3ea9548b04ff3", size = 305100071, upload-time = "2026-09-22T08:30:53.705Z" },
+]
+
+[[package]]
+name = "nvidia-nvjitlink"
+version = "13.5.79"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b6/09/fe593f429d7ebd80c48f62c2f15b8d73020dff8323e7894aa6daec09653a/nvidia_nvjitlink-13.5.79-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:a5921ccc7a3b110952e60bfac6b4886d296f526d51c07beeef7e51113651dcf0", size = 47296552, upload-time = "2026-12-07T17:12:23.274Z" },
+    { url = "https://files.pythonhosted.org/packages/69/57/9be4751dc799ad3ef9a21b8da87a6885b309941b3e87e84123688b546efb/nvidia_nvjitlink-13.5.79-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:65e301e7ebdad11a93179582067b56fda847f6c180471d2078817ecd6c7fbfe9", size = 46357649, upload-time = "2026-12-07T17:12:14.046Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/e0/386cbba6ed9cf24475c44c4e85275c5e3c07fdc7a398c5dc6468cacadb39/nvidia_nvjitlink-13.5.79-py3-none-win_amd64.whl", hash = "sha256:999db16f69b485ca0ce1c81fbdd28a308137662d8f6585790ab75b49510c83b8", size = 42267627, upload-time = "2026-12-07T17:17:07.146Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/35/65a0a2bca25b4bc261d1a21b9212aa533dcb9a206b937b82fbb0ebf042f4/nvidia_nvjitlink-13.5.79-py3-none-win_arm64.whl", hash = "sha256:a534ef0c7cc0fc58f682468b30e18ee4b2f91a42df1fd7d10f317df6621a9d63", size = 38552753, upload-time = "2026-12-07T17:21:45.508Z" },
 ]
 
 [[package]]
@@ -1243,6 +1696,8 @@ version = "12.8.93"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f6/74/86a07f1d0f42998ca31312f998bd3b9a7eff7f52378f4f270c8679c77fb9/nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl", hash = "sha256:81ff63371a7ebd6e6451970684f916be2eab07321b73c9d244dc2b4da7f73b88", size = 39254836, upload-time = "2025-03-07T01:49:55.661Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/a2/8cee5da30d13430e87bf99bb33455d2724d0a4a9cb5d7926d80ccb96d008/nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:adccd7161ace7261e01bb91e44e88da350895c270d23f744f0820c818b7229e7", size = 38386204, upload-time = "2025-03-07T01:49:43.612Z" },
+    { url = "https://files.pythonhosted.org/packages/ed/d7/34f02dad2e30c31b10a51f6b04e025e5dd60e5f936af9045a9b858a05383/nvidia_nvjitlink_cu12-12.8.93-py3-none-win_amd64.whl", hash = "sha256:bd93fbeeee850917903583587f4fc3a4eafa022e34572251368238ab5e6bd67f", size = 268553710, upload-time = "2025-03-07T01:56:24.13Z" },
 ]
 
 [[package]]
@@ -1250,7 +1705,30 @@ name = "nvidia-nvshmem-cu12"
 version = "3.4.5"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/1d/6a/03aa43cc9bd3ad91553a88b5f6fb25ed6a3752ae86ce2180221962bc2aa5/nvidia_nvshmem_cu12-3.4.5-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:0b48363fc6964dede448029434c6abed6c5e37f823cb43c3bcde7ecfc0457e15", size = 138936938, upload-time = "2025-09-06T00:32:05.589Z" },
     { url = "https://files.pythonhosted.org/packages/b5/09/6ea3ea725f82e1e76684f0708bbedd871fc96da89945adeba65c3835a64c/nvidia_nvshmem_cu12-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:042f2500f24c021db8a06c5eec2539027d57460e1c1a762055a6554f72c369bd", size = 139103095, upload-time = "2025-09-06T00:32:31.266Z" },
+]
+
+[[package]]
+name = "nvidia-nvshmem-cu13"
+version = "3.8.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "nvidia-cuda-cccl", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/49/a3/a17ee2e50d4cdf0a18716d8ded8be8248430f768c87f6807d431681645c2/nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:8120175024f52a64323cfc5d645e95ac7345f1ee243a998d140ce19163285294", size = 181881399, upload-time = "2026-09-22T19:28:14.298Z" },
+    { url = "https://files.pythonhosted.org/packages/74/5d/674525ba89232e9f7ae71f393ee97a7855e82728099ebda4c377901300e2/nvidia_nvshmem_cu13-3.8.0-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:81a4d1f666543e6d34df6d2ff940c7da1435e34e186aab6f3c2b48861b64ef38", size = 182092449, upload-time = "2026-09-22T19:29:13.847Z" },
+]
+
+[[package]]
+name = "nvidia-nvtx"
+version = "13.2.86"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/49/ee/16bde09927e7ffacd50b117cd7d1dc764d145f03249fc41fdf6dfba3301f/nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl", hash = "sha256:968ce72baee2a01791c7d3254000eac81f24677b0b91c62d21b449a1f309c245", size = 153463, upload-time = "2026-07-16T09:41:23.242Z" },
+    { url = "https://files.pythonhosted.org/packages/52/5f/74e2d29240de30a971d59ca20f4a3c4f2720cd49752809eeb4177d385c2c/nvidia_nvtx-13.2.86-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:1c6ae1be92fba569dd271f7b9b3056f99f5642726dc6c53d1b93ae4110c398fb", size = 154292, upload-time = "2026-07-16T09:40:53.791Z" },
+    { url = "https://files.pythonhosted.org/packages/df/b3/00239b7a93d2f44dabce1c2b5579d275e83678d6699727ec43de427523ac/nvidia_nvtx-13.2.86-py3-none-win_amd64.whl", hash = "sha256:7f3f430a87bb1e2db3371832d21a5c1efcf77bef7cacfd772fd71649e121cd58", size = 142533, upload-time = "2026-07-16T10:03:02.777Z" },
 ]
 
 [[package]]
@@ -1258,7 +1736,9 @@ name = "nvidia-nvtx-cu12"
 version = "12.8.90"
 source = { registry = "https://pypi.org/simple" }
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/10/c0/1b303feea90d296f6176f32a2a70b5ef230f9bdeb3a72bddb0dc922dc137/nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d7ad891da111ebafbf7e015d34879f7112832fc239ff0d7d776b6cb685274615", size = 91161, upload-time = "2025-03-07T01:42:23.922Z" },
     { url = "https://files.pythonhosted.org/packages/a2/eb/86626c1bbc2edb86323022371c39aa48df6fd8b0a1647bc274577f72e90b/nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:5b17e2001cc0d751a5bc2c6ec6d26ad95913324a4adb86788c944f8ce9ba441f", size = 89954, upload-time = "2025-03-07T01:42:44.131Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/99/4c9c0c329bf9fc125008c3b54c7c94c0023518d06fc025ae36431375e1fe/nvidia_nvtx_cu12-12.8.90-py3-none-win_amd64.whl", hash = "sha256:619c8304aedc69f02ea82dd244541a83c3d9d40993381b3b590f1adaed3db41e", size = 56492, upload-time = "2025-03-07T01:52:24.69Z" },
 ]
 
 [[package]]
@@ -1268,6 +1748,109 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/0b/5f/19930f824ffeb0ad4372da4812c50edbd1434f678c90c2733e1188edfc63/oauthlib-3.3.1.tar.gz", hash = "sha256:0f0f8aa759826a193cf66c12ea1af1637f87b9b4622d46e866952bb022e538c9", size = 185918, upload-time = "2025-06-19T22:48:08.269Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/be/9c/92789c596b8df838baa98fa71844d84283302f7604ed565dafe5a6b5041a/oauthlib-3.3.1-py3-none-any.whl", hash = "sha256:88119c938d2b8fb88561af5f6ee0eec8cc8d552b7bb1f712743136eb7523b7a1", size = 160065, upload-time = "2025-06-19T22:48:06.508Z" },
+]
+
+[[package]]
+name = "oneccl"
+version = "2022.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "intel-sycl-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "modified-libfabric", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/9a/01/cd024fe0e3263ac753ccfbd66c20710e4e53d092b9f7b846c640483d8404/oneccl-2022.2.1-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:30e30d6c1486f12392e3833989a1cf98929b4f0b0cf52e5be6540c3a6404dc3e", size = 92213539, upload-time = "2026-10-30T19:04:16.231Z" },
+]
+
+[[package]]
+name = "oneccl-devel"
+version = "2022.2.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "oneccl", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/78/20/766982a976378649a85972a451970898de584523c7f6a933f08d1e07d8cb/oneccl_devel-2022.2.1-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:34ae39ae884fcdb274a38cfa5eea92056d1d241fba527b94008e058ab29b071a", size = 32089365, upload-time = "2026-10-30T19:04:10.008Z" },
+]
+
+[[package]]
+name = "onemkl-license"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/61/fb/0e80b495cd359d737d1a6b427387ea5f9af54d6444e6d8306330076b8c0b/onemkl_license-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:971d94a133e2f10184a3be19604d7150de92b8b4631182e28eccd9c573e8a06f", size = 54912, upload-time = "2026-10-16T12:34:16.975Z" },
+]
+
+[[package]]
+name = "onemkl-sycl-blas"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-opencl-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "mkl", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/7f/d9/e18a72511338885b2a2a9345adfdaf527f8b3587687e1dd3ec1c41881956/onemkl_sycl_blas-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:d4b2fd07f652f8000bdd4c0d57d7fe1f40fd115952eee8188235a9deb7949387", size = 21892662, upload-time = "2026-10-16T12:37:39.736Z" },
+    { url = "https://files.pythonhosted.org/packages/d9/56/b4eac0cd80e010b84aee6435b4d92697836c9d3e3e71a91bed52d44ccd83/onemkl_sycl_blas-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:a5de37bfec344e819a325ac3fd508fe19d98bd64bf5f24ffafae42ad094127b0", size = 16810310, upload-time = "2026-10-16T12:34:19.059Z" },
+]
+
+[[package]]
+name = "onemkl-sycl-dft"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-opencl-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "mkl", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c8/37/4f16ceff75a3163fbed298ecd8d4a8ea16217f99f819cad1cc7fa1ca9f90/onemkl_sycl_dft-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:2cb6760c7f3d2e6141e31b326a8cfa43c76c1feaf98cfc51570f92efbf61d03a", size = 6678740, upload-time = "2026-10-16T12:37:44.503Z" },
+    { url = "https://files.pythonhosted.org/packages/2a/77/4e08d81675ca10dc2ff04449b28929f15bb560943230001b5e40db562d15/onemkl_sycl_dft-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:9f7d713524d899dc35d0cd833e32d7685ed4165ec76ac187c056994b2c00c3ca", size = 5992495, upload-time = "2026-10-16T12:34:23.773Z" },
+]
+
+[[package]]
+name = "onemkl-sycl-lapack"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-opencl-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "mkl", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "onemkl-sycl-blas", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/dc/b4/ba5c7dfa03c3370b59de66a16dd45e112db401f57a7c304708be80aa5a86/onemkl_sycl_lapack-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:7f74f2d24f363b605358f1734dbe6cf48f4d631e31054c056b1811e5903b8803", size = 8539249, upload-time = "2026-10-16T12:37:50.51Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/d9/16bd46224555901d75ce38d5318fcdbcc02e1106cfb2a82013d86e9823ff/onemkl_sycl_lapack-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:cdd3195d09328c17d0cf6015b184cfa9186c0c3482b02bd2aa21cbb121c9c036", size = 6612846, upload-time = "2026-10-16T12:34:27.828Z" },
+]
+
+[[package]]
+name = "onemkl-sycl-rng"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-opencl-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "mkl", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/30/a0/47fe81b9b4313c899caecde1bae36f46ca78f88c02b73d1d7f3338acf168/onemkl_sycl_rng-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:90e0954cba620210733a4f7434ee6cf007c3592cd678bb07828a300451b1d5ba", size = 23571858, upload-time = "2026-10-16T12:37:53.771Z" },
+    { url = "https://files.pythonhosted.org/packages/b0/f8/8661b7354ba3db997d80a6a938aa5e05dbed971253512a3f97e339739a3c/onemkl_sycl_rng-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:8cf1c4979a37f7affa098b811258efb5770c2fb49806c38d98a0c25c00fd0473", size = 15512929, upload-time = "2026-10-16T12:34:30.316Z" },
+]
+
+[[package]]
+name = "onemkl-sycl-sparse"
+version = "2026.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-opencl-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "mkl", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "onemkl-sycl-blas", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/5e/4c/ea7fc29ac0e94bf7a7c903802af2ad0e073795c03789334e732ef26a74db/onemkl_sycl_sparse-2026.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:b471c3d56b214295f320af52923a8c6b87769b2ad0d727e0a925890fdf95b9bb", size = 22250644, upload-time = "2026-10-16T12:37:57.312Z" },
+    { url = "https://files.pythonhosted.org/packages/18/04/08b4aa972608f1484ef4cd4c63d27e6c3bcbc65c8790ce097f2c826dc27a/onemkl_sycl_sparse-2026.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:1d892afb7b043945907cb666fcc9e7243439a6281ae084fc9267a6cb1ba348eb", size = 16823738, upload-time = "2026-10-16T12:34:33.509Z" },
 ]
 
 [[package]]
@@ -1766,6 +2349,15 @@ wheels = [
 ]
 
 [[package]]
+name = "pyelftools"
+version = "0.33"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/a3/11/767522582afab1b884d277de0e6e011640cb9d7292a38694b4b1a1df1ae8/pyelftools-0.33.tar.gz", hash = "sha256:660d82dcbeb8e83d1702bd97f223f761625da06111c0cc988eac6b8ab0c1b61f", size = 15068655, upload-time = "2026-05-29T12:56:22.553Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/46/2a/f9697576603dae937727827505a6126a066affb227034e77e6f9068910da/pyelftools-0.33-py3-none-any.whl", hash = "sha256:f215ad5f47d3f1373a21496a6c9e0707c622840d0622f23ff7ce08678b020036", size = 201178, upload-time = "2026-05-29T12:56:20.587Z" },
+]
+
+[[package]]
 name = "pygments"
 version = "2.19.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1857,6 +2449,15 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/da/92/1446574745d74df0c92e6aa4a7b0b3130706a4142b2d1a5869f2eaa423c6/pyyaml-6.0.3-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:16249ee61e95f858e83976573de0f5b2893b3677ba71c9dd36b9cf8be9ac6d65", size = 829923, upload-time = "2025-09-25T21:32:54.537Z" },
     { url = "https://files.pythonhosted.org/packages/f0/7a/1c7270340330e575b92f397352af856a8c06f230aa3e76f86b39d01b416a/pyyaml-6.0.3-cp314-cp314t-win_amd64.whl", hash = "sha256:4ad1906908f2f5ae4e5a8ddfce73c320c2a1429ec52eafd27138b7f1cbe341c9", size = 174062, upload-time = "2025-09-25T21:32:55.767Z" },
     { url = "https://files.pythonhosted.org/packages/f1/12/de94a39c2ef588c7e6455cfbe7343d3b2dc9d6b6b2f40c4c6565744c873d/pyyaml-6.0.3-cp314-cp314t-win_arm64.whl", hash = "sha256:ebc55a14a21cb14062aa4162f906cd962b28e2e9ea38f9b4391244cd8de4ae0b", size = 149341, upload-time = "2025-09-25T21:32:56.828Z" },
+]
+
+[[package]]
+name = "pyzes"
+version = "0.1.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/3b/8e/13937881d765affa0d7194fe424cd8cccd848dfd0c8099c0814f57d44743/pyzes-0.1.3.tar.gz", hash = "sha256:e9c617096551beb2cec0cd8714ccc641c39ea3fe2ff41575234c218e9bd5f874", size = 33743, upload-time = "2026-10-13T14:39:07.247Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e3/96/90c5794cb26d046b3c0958551117ab7305cac9b61140f096d2289066269e/pyzes-0.1.3-py3-none-any.whl", hash = "sha256:61e3f45d85f97e11de5a6714d29f1813fe9454cd650a10f600eb61de6dbdc518", size = 31247, upload-time = "2026-10-13T14:39:06.271Z" },
 ]
 
 [[package]]
@@ -2231,8 +2832,11 @@ dependencies = [
     { name = "numpy" },
     { name = "scikit-learn" },
     { name = "scipy" },
-    { name = "torch", version = "2.10.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'win32'" },
-    { name = "torch", version = "2.11.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "sys_platform == 'win32'" },
+    { name = "torch", version = "2.11.0+cu128", source = { registry = "https://download.pytorch.org/whl/cu128" }, marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "torch", version = "2.16.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "torch", version = "2.16.0+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "torch", version = "2.16.0+xpu", source = { registry = "https://download.pytorch.org/whl/xpu" }, marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
     { name = "tqdm" },
     { name = "transformers" },
     { name = "typing-extensions" },
@@ -2247,8 +2851,8 @@ name = "setuptools"
 version = "81.0.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.13' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0d/1c/73e719955c59b8e424d015ab450f51c0af856ae46ea2da83eba51cc88de1/setuptools-81.0.0.tar.gz", hash = "sha256:487b53915f52501f0a79ccfd0c02c165ffe06631443a886740b91af4b7a5845a", size = 1198299, upload-time = "2026-02-06T21:10:39.601Z" }
 wheels = [
@@ -2260,8 +2864,14 @@ name = "setuptools"
 version = "82.0.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
-    "python_full_version >= '3.13' and sys_platform != 'win32'",
-    "python_full_version < '3.13' and sys_platform != 'win32'",
+    "python_full_version >= '3.13' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version >= '3.13' and sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version >= '3.13' and sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version >= '3.13' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version < '3.13' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version < '3.13' and sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version < '3.13' and sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
+    "python_full_version < '3.13' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'",
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/82/f3/748f4d6f65d1756b9ae577f329c951cda23fb900e4de9f70900ced962085/setuptools-82.0.0.tar.gz", hash = "sha256:22e0a2d69474c6ae4feb01951cb69d515ed23728cf96d05513d36e42b62b37cb", size = 1144893, upload-time = "2026-02-08T15:08:40.206Z" }
 wheels = [
@@ -2305,6 +2915,27 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/83/d3/803453b36afefb7c2bb238361cd4ae6125a569b4db67cd9e79846ba2d68c/sympy-1.14.0.tar.gz", hash = "sha256:d3d3fe8df1e5a0b42f0e7bdf50541697dbe7d23746e894990c030e2b05e72517", size = 7793921, upload-time = "2025-04-27T18:05:01.611Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl", hash = "sha256:e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5", size = 6299353, upload-time = "2025-04-27T18:04:59.103Z" },
+]
+
+[[package]]
+name = "tbb"
+version = "2023.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "tcmlib", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/59/fd/8ca476c7b2513b1e64e08d3f5404c8ed19b34d0213000b5e23b3a91676c2/tbb-2023.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:7d80615b6e970f11671fa05b6eaa9483ac864fbfe525ac280271a78b37870b7c", size = 6864088, upload-time = "2026-10-16T12:38:06.333Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/41/2aeac799ab57e81898c8cc24f503fe301e12f19758bb1fe34d522764d3bb/tbb-2023.2.0-py3-none-win_amd64.whl", hash = "sha256:b39121cbdaff350fc61a448766cbb26807c523491d66e364838c9feeb3c6a0eb", size = 430857, upload-time = "2026-10-16T12:34:41.635Z" },
+]
+
+[[package]]
+name = "tcmlib"
+version = "1.6.0"
+source = { registry = "https://pypi.org/simple" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a4/95/d2616129c971d989c1f5ec2ea697a6885165570c69d9fa50bfbde8195d26/tcmlib-1.6.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:46c2491988bfd18c4733eeb08aca6a386706a497b92cc51d155f37ddea003c14", size = 2802717, upload-time = "2026-10-16T12:38:19.821Z" },
+    { url = "https://files.pythonhosted.org/packages/d7/a5/996458475dcc65f20ec20c0e3d4bbc175c87750ff9bb703908c373b2497a/tcmlib-1.6.0-py2.py3-none-win_amd64.whl", hash = "sha256:7f65c0a6d56f2b1383b3022e873175f5025db00a5c7d0aaeb019300c25f5d482", size = 371933, upload-time = "2026-10-16T12:34:53.372Z" },
 ]
 
 [[package]]
@@ -2353,86 +2984,222 @@ wheels = [
 
 [[package]]
 name = "torch"
-version = "2.10.0"
-source = { registry = "https://pypi.org/simple" }
+version = "2.11.0+cu128"
+source = { registry = "https://download.pytorch.org/whl/cu128" }
 resolution-markers = [
-    "python_full_version >= '3.13' and sys_platform != 'win32'",
-    "python_full_version < '3.13' and sys_platform != 'win32'",
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
 ]
 dependencies = [
-    { name = "cuda-bindings", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "filelock", marker = "sys_platform != 'win32'" },
-    { name = "fsspec", marker = "sys_platform != 'win32'" },
-    { name = "jinja2", marker = "sys_platform != 'win32'" },
-    { name = "networkx", marker = "sys_platform != 'win32'" },
-    { name = "nvidia-cublas-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-cuda-cupti-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-cuda-nvrtc-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-cuda-runtime-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-cudnn-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-cufft-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-cufile-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-curand-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-cusolver-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-cusparse-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-cusparselt-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-nccl-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-nvjitlink-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-nvshmem-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "nvidia-nvtx-cu12", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "setuptools", version = "82.0.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'win32'" },
-    { name = "sympy", marker = "sys_platform != 'win32'" },
-    { name = "triton", marker = "platform_machine == 'x86_64' and sys_platform == 'linux'" },
-    { name = "typing-extensions", marker = "sys_platform != 'win32'" },
+    { name = "cuda-bindings", version = "12.9.11", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "cuda-toolkit", version = "12.8.1", source = { registry = "https://pypi.org/simple" }, extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "filelock", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
+    { name = "fsspec", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
+    { name = "jinja2", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
+    { name = "networkx", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
+    { name = "nvidia-cudnn-cu12", marker = "sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-cusparselt-cu12", marker = "sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-nccl-cu12", marker = "sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-nvshmem-cu12", marker = "sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "setuptools", version = "81.0.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
+    { name = "sympy", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
+    { name = "triton", version = "3.6.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "typing-extensions", marker = "extra == 'extra-24-embeddings-llm-inference-cuda' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-xpu')" },
 ]
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d3/54/a2ba279afcca44bbd320d4e73675b282fcee3d81400ea1b53934efca6462/torch-2.10.0-2-cp312-none-macosx_11_0_arm64.whl", hash = "sha256:13ec4add8c3faaed8d13e0574f5cd4a323c11655546f91fbe6afa77b57423574", size = 79498202, upload-time = "2026-02-10T21:44:52.603Z" },
-    { url = "https://files.pythonhosted.org/packages/ec/23/2c9fe0c9c27f7f6cb865abcea8a4568f29f00acaeadfc6a37f6801f84cb4/torch-2.10.0-2-cp313-none-macosx_11_0_arm64.whl", hash = "sha256:e521c9f030a3774ed770a9c011751fb47c4d12029a3d6522116e48431f2ff89e", size = 79498254, upload-time = "2026-02-10T21:44:44.095Z" },
-    { url = "https://files.pythonhosted.org/packages/b3/7a/abada41517ce0011775f0f4eacc79659bc9bc6c361e6bfe6f7052a6b9363/torch-2.10.0-3-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:98c01b8bb5e3240426dcde1446eed6f40c778091c8544767ef1168fc663a05a6", size = 915622781, upload-time = "2026-03-11T14:17:11.354Z" },
-    { url = "https://files.pythonhosted.org/packages/ab/c6/4dfe238342ffdcec5aef1c96c457548762d33c40b45a1ab7033bb26d2ff2/torch-2.10.0-3-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:80b1b5bfe38eb0e9f5ff09f206dcac0a87aadd084230d4a36eea5ec5232c115b", size = 915627275, upload-time = "2026-03-11T14:16:11.325Z" },
-    { url = "https://files.pythonhosted.org/packages/d8/f0/72bf18847f58f877a6a8acf60614b14935e2f156d942483af1ffc081aea0/torch-2.10.0-3-cp313-cp313t-manylinux_2_28_x86_64.whl", hash = "sha256:46b3574d93a2a8134b3f5475cfb98e2eb46771794c57015f6ad1fb795ec25e49", size = 915523474, upload-time = "2026-03-11T14:17:44.422Z" },
-    { url = "https://files.pythonhosted.org/packages/f4/39/590742415c3030551944edc2ddc273ea1fdfe8ffb2780992e824f1ebee98/torch-2.10.0-3-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:b1d5e2aba4eb7f8e87fbe04f86442887f9167a35f092afe4c237dfcaaef6e328", size = 915632474, upload-time = "2026-03-11T14:15:13.666Z" },
-    { url = "https://files.pythonhosted.org/packages/b6/8e/34949484f764dde5b222b7fe3fede43e4a6f0da9d7f8c370bb617d629ee2/torch-2.10.0-3-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:0228d20b06701c05a8f978357f657817a4a63984b0c90745def81c18aedfa591", size = 915523882, upload-time = "2026-03-11T14:14:46.311Z" },
-    { url = "https://files.pythonhosted.org/packages/cc/af/758e242e9102e9988969b5e621d41f36b8f258bb4a099109b7a4b4b50ea4/torch-2.10.0-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:5fd4117d89ffd47e3dcc71e71a22efac24828ad781c7e46aaaf56bf7f2796acf", size = 145996088, upload-time = "2026-01-21T16:24:44.171Z" },
-    { url = "https://files.pythonhosted.org/packages/23/8e/3c74db5e53bff7ed9e34c8123e6a8bfef718b2450c35eefab85bb4a7e270/torch-2.10.0-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:787124e7db3b379d4f1ed54dd12ae7c741c16a4d29b49c0226a89bea50923ffb", size = 915711952, upload-time = "2026-01-21T16:23:53.503Z" },
-    { url = "https://files.pythonhosted.org/packages/c9/5c/dee910b87c4d5c0fcb41b50839ae04df87c1cfc663cf1b5fca7ea565eeaa/torch-2.10.0-cp312-none-macosx_11_0_arm64.whl", hash = "sha256:6d3707a61863d1c4d6ebba7be4ca320f42b869ee657e9b2c21c736bf17000294", size = 79498198, upload-time = "2026-01-21T16:24:34.704Z" },
-    { url = "https://files.pythonhosted.org/packages/c9/6f/f2e91e34e3fcba2e3fc8d8f74e7d6c22e74e480bbd1db7bc8900fdf3e95c/torch-2.10.0-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:5c4d217b14741e40776dd7074d9006fd28b8a97ef5654db959d8635b2fe5f29b", size = 146004247, upload-time = "2026-01-21T16:24:29.335Z" },
-    { url = "https://files.pythonhosted.org/packages/98/fb/5160261aeb5e1ee12ee95fe599d0541f7c976c3701d607d8fc29e623229f/torch-2.10.0-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:6b71486353fce0f9714ca0c9ef1c850a2ae766b409808acd58e9678a3edb7738", size = 915716445, upload-time = "2026-01-21T16:22:45.353Z" },
-    { url = "https://files.pythonhosted.org/packages/1a/0b/39929b148f4824bc3ad6f9f72a29d4ad865bcf7ebfc2fa67584773e083d2/torch-2.10.0-cp313-cp313t-macosx_14_0_arm64.whl", hash = "sha256:3202429f58309b9fa96a614885eace4b7995729f44beb54d3e4a47773649d382", size = 79851305, upload-time = "2026-01-21T16:24:09.209Z" },
-    { url = "https://files.pythonhosted.org/packages/d8/14/21fbce63bc452381ba5f74a2c0a959fdf5ad5803ccc0c654e752e0dbe91a/torch-2.10.0-cp313-cp313t-manylinux_2_28_aarch64.whl", hash = "sha256:aae1b29cd68e50a9397f5ee897b9c24742e9e306f88a807a27d617f07adb3bd8", size = 146005472, upload-time = "2026-01-21T16:22:29.022Z" },
-    { url = "https://files.pythonhosted.org/packages/54/fd/b207d1c525cb570ef47f3e9f836b154685011fce11a2f444ba8a4084d042/torch-2.10.0-cp313-cp313t-manylinux_2_28_x86_64.whl", hash = "sha256:6021db85958db2f07ec94e1bc77212721ba4920c12a18dc552d2ae36a3eb163f", size = 915612644, upload-time = "2026-01-21T16:21:47.019Z" },
-    { url = "https://files.pythonhosted.org/packages/0e/13/e76b4d9c160e89fff48bf16b449ea324bda84745d2ab30294c37c2434c0d/torch-2.10.0-cp313-none-macosx_11_0_arm64.whl", hash = "sha256:cdf2a523d699b70d613243211ecaac14fe9c5df8a0b0a9c02add60fb2a413e0f", size = 79498248, upload-time = "2026-01-21T16:23:09.315Z" },
-    { url = "https://files.pythonhosted.org/packages/4f/93/716b5ac0155f1be70ed81bacc21269c3ece8dba0c249b9994094110bfc51/torch-2.10.0-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:bf0d9ff448b0218e0433aeb198805192346c4fd659c852370d5cc245f602a06a", size = 79464992, upload-time = "2026-01-21T16:23:05.162Z" },
-    { url = "https://files.pythonhosted.org/packages/69/2b/51e663ff190c9d16d4a8271203b71bc73a16aa7619b9f271a69b9d4a936b/torch-2.10.0-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:233aed0659a2503b831d8a67e9da66a62c996204c0bba4f4c442ccc0c68a3f60", size = 146018567, upload-time = "2026-01-21T16:22:23.393Z" },
-    { url = "https://files.pythonhosted.org/packages/5e/cd/4b95ef7f293b927c283db0b136c42be91c8ec6845c44de0238c8c23bdc80/torch-2.10.0-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:682497e16bdfa6efeec8cde66531bc8d1fbbbb4d8788ec6173c089ed3cc2bfe5", size = 915721646, upload-time = "2026-01-21T16:21:16.983Z" },
-    { url = "https://files.pythonhosted.org/packages/d8/94/71994e7d0d5238393df9732fdab607e37e2b56d26a746cb59fdb415f8966/torch-2.10.0-cp314-cp314t-macosx_14_0_arm64.whl", hash = "sha256:f5ab4ba32383061be0fb74bda772d470140a12c1c3b58a0cfbf3dae94d164c28", size = 79850324, upload-time = "2026-01-21T16:22:09.494Z" },
-    { url = "https://files.pythonhosted.org/packages/e2/65/1a05346b418ea8ccd10360eef4b3e0ce688fba544e76edec26913a8d0ee0/torch-2.10.0-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:716b01a176c2a5659c98f6b01bf868244abdd896526f1c692712ab36dbaf9b63", size = 146006482, upload-time = "2026-01-21T16:22:18.42Z" },
-    { url = "https://files.pythonhosted.org/packages/1d/b9/5f6f9d9e859fc3235f60578fa64f52c9c6e9b4327f0fe0defb6de5c0de31/torch-2.10.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:d8f5912ba938233f86361e891789595ff35ca4b4e2ac8fe3670895e5976731d6", size = 915613050, upload-time = "2026-01-21T16:20:49.035Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:9c8f38efee365cb9d334de8a83ce52fc7e5fc9e5a7b0853285efa1b69e00b0f2", upload-time = "2026-04-27T17:41:30Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:d252cf975fb18c94a85336323ad425f473df56dab35a44b00399bd70c7a3b997", upload-time = "2026-04-27T17:42:06Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp312-cp312-win_amd64.whl", hash = "sha256:7c78215c3af4f62e63f2b2e360f1722fc719b0853c7ac22666483d9810613a4c", upload-time = "2026-04-27T17:43:49Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:7db3580106bba044da5b8950f3fb8fe5f31999eaab3f6a3aa2ac5d202c3684d2", upload-time = "2026-04-27T17:45:35Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:db964b33c55035a72ab3e2162287af8f1cc276039c65d015740cc88c26dcedf7", upload-time = "2026-04-27T17:46:18Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp313-cp313-win_amd64.whl", hash = "sha256:6f367e62fd81b75cdf23ca4b75ced834d2db2cf98d1588ac935bde345de9de23", upload-time = "2026-04-27T17:48:09Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp313-cp313t-manylinux_2_28_aarch64.whl", hash = "sha256:cd1cf1005c5fe419194ee294b7b584ba5ad0f2fb1778b3fe5a7b9c3f4617ddbc", upload-time = "2026-04-27T17:50:01Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp313-cp313t-manylinux_2_28_x86_64.whl", hash = "sha256:74b628dbc71603977b09f4e140792c6e997081a35ef3421555f3f6e201b81210", upload-time = "2026-04-27T17:50:42Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp313-cp313t-win_amd64.whl", hash = "sha256:c2a5984deba8e001d166bf9cb83b8351f63a28b009e1a2fa0e4bbf08c90b259b", upload-time = "2026-04-27T17:52:32Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:baa52f7b8a53cab16587b10f1c27d1000ca033f97236878b685b75d5a1b92408", upload-time = "2026-04-27T17:54:24Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:d389a850677f0d24dafae1573644034428d8d3b9c80b51d55ba62fed7e6c8777", upload-time = "2026-04-27T17:55:03Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp314-cp314-win_amd64.whl", hash = "sha256:d6c21797ff75271b4fbdd905e2d703be4ecea5ea5bbdde4d1c201e9c71bc411d", upload-time = "2026-04-27T17:56:46Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:06849e9311dbb0617c97557d9c26c99a9e1c4f2ac9cb8e9b6d9b420d522acb91", upload-time = "2026-04-27T17:58:48Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:169a9987e1f84f0c5eee07544b3a34827a163ac9180e23abf0c3548f1335762c", upload-time = "2026-04-27T17:59:26Z" },
+    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp314-cp314t-win_amd64.whl", hash = "sha256:d86c125d720c2c368c53bd1a4ef062916d91fa965c10448c74c78b5d039faf2d", upload-time = "2026-04-27T18:01:14Z" },
 ]
 
 [[package]]
 name = "torch"
-version = "2.11.0+cu128"
-source = { registry = "https://download.pytorch.org/whl/cu128" }
+version = "2.16.0"
+source = { registry = "https://download.pytorch.org/whl/cpu" }
 resolution-markers = [
-    "python_full_version >= '3.13' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
+    "python_full_version >= '3.13' and sys_platform == 'darwin'",
+    "python_full_version < '3.13' and sys_platform == 'darwin'",
 ]
 dependencies = [
-    { name = "filelock", marker = "sys_platform == 'win32'" },
-    { name = "fsspec", marker = "sys_platform == 'win32'" },
-    { name = "jinja2", marker = "sys_platform == 'win32'" },
-    { name = "networkx", marker = "sys_platform == 'win32'" },
-    { name = "setuptools", version = "81.0.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'win32'" },
-    { name = "sympy", marker = "sys_platform == 'win32'" },
-    { name = "typing-extensions", marker = "sys_platform == 'win32'" },
+    { name = "filelock", marker = "sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "fsspec", marker = "sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "jinja2", marker = "sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "networkx", marker = "sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "setuptools", version = "82.0.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "sympy", marker = "sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "typing-extensions", marker = "sys_platform == 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
 ]
 wheels = [
-    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp312-cp312-win_amd64.whl", hash = "sha256:7c78215c3af4f62e63f2b2e360f1722fc719b0853c7ac22666483d9810613a4c", upload-time = "2026-04-27T17:43:49Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp313-cp313-win_amd64.whl", hash = "sha256:6f367e62fd81b75cdf23ca4b75ced834d2db2cf98d1588ac935bde345de9de23", upload-time = "2026-04-27T17:48:09Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp313-cp313t-win_amd64.whl", hash = "sha256:c2a5984deba8e001d166bf9cb83b8351f63a28b009e1a2fa0e4bbf08c90b259b", upload-time = "2026-04-27T17:52:32Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp314-cp314-win_amd64.whl", hash = "sha256:d6c21797ff75271b4fbdd905e2d703be4ecea5ea5bbdde4d1c201e9c71bc411d", upload-time = "2026-04-27T17:56:46Z" },
-    { url = "https://download-r2.pytorch.org/whl/cu128/torch-2.11.0%2Bcu128-cp314-cp314t-win_amd64.whl", hash = "sha256:d86c125d720c2c368c53bd1a4ef062916d91fa965c10448c74c78b5d039faf2d", upload-time = "2026-04-27T18:01:14Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:c37a42e09e3cf742c4c17f7dd55bee2165025c4bc57162112e200f9dfa3f5af2", upload-time = "2026-12-16T14:39:12Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp313-cp313-macosx_14_0_arm64.whl", hash = "sha256:a9f18cd6280485d3a16fb0dc83b3e9e07165281f39c1160e108976ceaae24758", upload-time = "2026-12-16T14:39:16Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:d2187bb66749b9d65c567b829badbd1188ebff1bbecdca4311c783394e765fc6", upload-time = "2026-12-16T14:39:21Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp314-cp314t-macosx_14_0_arm64.whl", hash = "sha256:5e59e63181c935a0bb577d3ab829e748740ac2b83bd09c22f459445f7b397da3", upload-time = "2026-12-16T14:39:26Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp315-cp315-macosx_14_0_arm64.whl", hash = "sha256:56342f9611826f0cc7120ce66c4b6aae5caec23bf67a35bf3b787473731ba6ac", upload-time = "2026-12-16T14:39:33Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0-cp315-cp315t-macosx_14_0_arm64.whl", hash = "sha256:d111534326802ae39813c473a9894e77e50617d09b8fd65f04977c625c27d6e0", upload-time = "2026-12-16T14:39:38Z" },
+]
+
+[[package]]
+name = "torch"
+version = "2.16.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
+dependencies = [
+    { name = "cuda-bindings", version = "13.5.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.15' and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "cuda-toolkit", version = "13.2.2", source = { registry = "https://pypi.org/simple" }, extra = ["cudart", "cufft", "cufile", "cupti", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "filelock", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "fsspec", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "jinja2", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "networkx", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-cublas", marker = "sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-cudnn-cu13", marker = "sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-cusolver", marker = "sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-cusparselt-cu13", marker = "sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-nccl-cu13", marker = "sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "nvidia-nvshmem-cu13", marker = "sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "setuptools", version = "82.0.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "sympy", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "triton", version = "3.9.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.16' and sys_platform == 'linux' and extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "typing-extensions", marker = "extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra != 'extra-24-embeddings-llm-inference-cpu' and extra != 'extra-24-embeddings-llm-inference-cuda' and extra != 'extra-24-embeddings-llm-inference-xpu'" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/49/6e/76d72087c67ba996c31e90b29ddeed563a29e9b334c4eccaeed9e3ccd227/torch-2.16.0-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:c37a42e09e3cf742c4c17f7dd55bee2165025c4bc57162112e200f9dfa3f5af2", size = 125016191, upload-time = "2026-12-17T15:29:57.607Z" },
+    { url = "https://files.pythonhosted.org/packages/11/93/6c351580efba96016f8016c56428f7b2cc3437ebb3a2c8e1a3ee21d227d6/torch-2.16.0-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:6f072f0e05a62d210adfe544369ffc66ab0cf4cd5e00511ff8f53fd8170ad603", size = 490829632, upload-time = "2026-12-17T15:30:10.079Z" },
+    { url = "https://files.pythonhosted.org/packages/9f/1a/932e9bdc4189c0546dd320f43c389e302da61e1432f63e138e03993397a9/torch-2.16.0-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:a65d916fa7979bbd29200201754b53eeda68d6028b3ba93cff1efb6aea5ac56d", size = 547194962, upload-time = "2026-12-17T15:30:30.79Z" },
+    { url = "https://files.pythonhosted.org/packages/42/8d/a341a018b7f9d8ec5b67ae629936ace318968cd58b7cd0687388ca8adec0/torch-2.16.0-cp312-cp312-win_amd64.whl", hash = "sha256:72066914976cd55cb3a56e4f82674f01683fcfb1e53d3403565ee5720b93d893", size = 132153894, upload-time = "2026-12-17T15:30:42.172Z" },
+    { url = "https://files.pythonhosted.org/packages/1a/6b/bc69aab401c012a055ac1665d78e499c230fdac7beff808000011415d1c7/torch-2.16.0-cp313-cp313-macosx_14_0_arm64.whl", hash = "sha256:a9f18cd6280485d3a16fb0dc83b3e9e07165281f39c1160e108976ceaae24758", size = 125014065, upload-time = "2026-12-17T15:30:48.198Z" },
+    { url = "https://files.pythonhosted.org/packages/bb/e0/6b2e76d991c94ac6233d6009bb4dbe398d5b321464b225dd1a42d7e88934/torch-2.16.0-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:e215e7b669136d63e0b77780e24fe6f795dff79801540318de693495fa543617", size = 490826917, upload-time = "2026-12-17T15:31:08.885Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/52/ffcc5e36579b49439ba6571fcb0242b30543d2960ab4c484fa978820a143/torch-2.16.0-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:4c4330ee8de55bd59ba1eef3b77fa1c3d4c5c9599e0ab57c9d26276e9e30b85e", size = 547190759, upload-time = "2026-12-17T15:31:30.791Z" },
+    { url = "https://files.pythonhosted.org/packages/e0/42/e9c5d07579d37eb2a7a4b1ea269f571f033ce79f6c2a4a612dc0e0ce3ae5/torch-2.16.0-cp313-cp313-win_amd64.whl", hash = "sha256:5b0be389fe4e7054f5ac3ce6408ddf432e5929fd4f60ccd2cdc5850f43ebc13e", size = 132151731, upload-time = "2026-12-17T15:31:42.218Z" },
+    { url = "https://files.pythonhosted.org/packages/75/bf/532504e94181b2663b30d033b3dee194d1e14a6ee0f85a81e46d381a71bb/torch-2.16.0-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:d2187bb66749b9d65c567b829badbd1188ebff1bbecdca4311c783394e765fc6", size = 125026775, upload-time = "2026-12-17T15:31:47.833Z" },
+    { url = "https://files.pythonhosted.org/packages/1f/a8/e9fe000b09b304c8e5cfa8f25535e1f868e7da6192203a167288eededb7f/torch-2.16.0-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:9acb3dd09e3f2b15b4b0a780814bcb3ac9df8ffde2f7ec46db87fdbdcc395301", size = 490845126, upload-time = "2026-12-17T15:32:03.212Z" },
+    { url = "https://files.pythonhosted.org/packages/a2/06/731eb9999d69261995b2ad04ebf268271f1d8370982e4a1c5a1a283ff7c0/torch-2.16.0-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:9447de737887f91d9c4ed49c8ce8edb517181cbd4f287e23e12e93fae16b01cf", size = 547197991, upload-time = "2026-12-17T15:32:23.268Z" },
+    { url = "https://files.pythonhosted.org/packages/83/5d/44a927f48af7e6249d3fa8fa95552a087b20d3a474df69654fc4f08f4095/torch-2.16.0-cp314-cp314-win_amd64.whl", hash = "sha256:d8f398a2d4b724c632ae071c47617b8cffdaa7d5d5fd46a51f311e4cd3f1c8b7", size = 132149366, upload-time = "2026-12-17T15:32:35.881Z" },
+    { url = "https://files.pythonhosted.org/packages/af/68/86b37ed0b8ddeb2d8b63c1fb56959eecb9950282799bf09f2d7348a34926/torch-2.16.0-cp314-cp314t-macosx_14_0_arm64.whl", hash = "sha256:5e59e63181c935a0bb577d3ab829e748740ac2b83bd09c22f459445f7b397da3", size = 125356548, upload-time = "2026-12-17T15:32:41.98Z" },
+    { url = "https://files.pythonhosted.org/packages/e7/14/64a9e91c3adb4dbda395709f23ad663e527bf97684b87d0f9370c2110121/torch-2.16.0-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:834f53cc696522d28704872b7f5b9d3c3f9efd3006ad9325d8a328d56fe92318", size = 490810646, upload-time = "2026-12-17T15:32:55.8Z" },
+    { url = "https://files.pythonhosted.org/packages/11/93/807c1d184ab67b64249ccc62b61acc50b2cab6928a54ecf3e24c856dba2a/torch-2.16.0-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:7dfb51e0d3f47e6aca0fd8bba3050de82d8f39ffa7018e721fc10500dfb7b7cf", size = 547156981, upload-time = "2026-12-17T15:33:15.409Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/8d/aac79dbc63448f906e814821e9629089263f8cc4c57c39c74411c6e83edd/torch-2.16.0-cp314-cp314t-win_amd64.whl", hash = "sha256:a6c4a191b76108e73335274afc89febe6ba728fac8d31396af531fc8c2e33fe0", size = 132447567, upload-time = "2026-12-17T15:33:26.441Z" },
+    { url = "https://files.pythonhosted.org/packages/17/38/2059c338f4c927351b0623b6a75043933d5b4df4153dc3ffd6958095972f/torch-2.16.0-cp315-cp315-macosx_14_0_arm64.whl", hash = "sha256:56342f9611826f0cc7120ce66c4b6aae5caec23bf67a35bf3b787473731ba6ac", size = 125024923, upload-time = "2026-12-17T15:33:32.409Z" },
+    { url = "https://files.pythonhosted.org/packages/91/64/a696b5e3188f0c4fb605f62b53d858e673f02151472d20a1bec793533504/torch-2.16.0-cp315-cp315-manylinux_2_28_aarch64.whl", hash = "sha256:bde52ca020eab0733c93d94d1a3cff4b6193288f4b4536fc6204486170d912c0", size = 490846535, upload-time = "2026-12-17T15:33:46.234Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/c8/82e5e0340c998a438166f3daaa5e865c593cb6632623f06bba0ccf76bdf8/torch-2.16.0-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:40e753f4dd3c83f6b7cc4576f579c33e90704a94773f8df5594e946aab322eda", size = 547198097, upload-time = "2026-12-17T15:34:07.035Z" },
+    { url = "https://files.pythonhosted.org/packages/4c/3b/8dad7526d065638683d32fb45bb9ef0c14a36cd71a26e6bc6a895fbe768f/torch-2.16.0-cp315-cp315-win_amd64.whl", hash = "sha256:0c0a04486a9f69773b6ad4cf6e0edd6a1776986f76b4f8e02cc6649b601d0b05", size = 132149789, upload-time = "2026-12-17T15:34:17.67Z" },
+    { url = "https://files.pythonhosted.org/packages/cd/dd/9efa479afb61db5c4de19d8d9d5b61e5fe53582351a40ebfbae2534c274b/torch-2.16.0-cp315-cp315t-macosx_14_0_arm64.whl", hash = "sha256:d111534326802ae39813c473a9894e77e50617d09b8fd65f04977c625c27d6e0", size = 125355276, upload-time = "2026-12-17T15:34:23.496Z" },
+    { url = "https://files.pythonhosted.org/packages/bd/af/75b0f2c4a2465736bc8d1e4474889f7ea8952d46068391b1d4d229f4f0d9/torch-2.16.0-cp315-cp315t-manylinux_2_28_aarch64.whl", hash = "sha256:76ccd105034ed379aac8c5ea1b83b5597a11e5e3db369e9bba55ffe02fbf0d56", size = 490031567, upload-time = "2026-12-17T15:34:34.788Z" },
+    { url = "https://files.pythonhosted.org/packages/61/b9/bf3187457ed4fed09636bf2b8433262a961662e0203d14461342e58be2b8/torch-2.16.0-cp315-cp315t-manylinux_2_28_x86_64.whl", hash = "sha256:68108c46d5c4bbbfb87c83857f67faabb0ec202500dcb3c2941116579c64b860", size = 546376488, upload-time = "2026-12-17T15:34:54.306Z" },
+    { url = "https://files.pythonhosted.org/packages/c7/71/c1e73e6058257d9f6e469c9fbb67c27cca6a6113a1e52ff2ec5b25182eba/torch-2.16.0-cp315-cp315t-win_amd64.whl", hash = "sha256:728e808548a9a0234ab502a685f99a1dad81813eab287eb9d0904be52f78f5c7", size = 132448094, upload-time = "2026-12-17T15:35:05.532Z" },
+]
+
+[[package]]
+name = "torch"
+version = "2.16.0+cpu"
+source = { registry = "https://download.pytorch.org/whl/cpu" }
+resolution-markers = [
+    "python_full_version >= '3.13' and sys_platform != 'darwin'",
+    "python_full_version < '3.13' and sys_platform != 'darwin'",
+]
+dependencies = [
+    { name = "filelock", marker = "sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "fsspec", marker = "sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "jinja2", marker = "sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "networkx", marker = "sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "setuptools", version = "82.0.0", source = { registry = "https://pypi.org/simple" }, marker = "sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "sympy", marker = "sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "typing-extensions", marker = "sys_platform != 'darwin' and extra == 'extra-24-embeddings-llm-inference-cpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+]
+wheels = [
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-linux_s390x.whl", hash = "sha256:1fc98ebc51a092c211d41a18f2913fa19cf1aa6daf93780f4bdff0065ed8c18f", upload-time = "2026-12-16T14:41:15Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:674cea895e38e9fe44baeb95554083576266e5a3aaa8edf67d2b1d89439dc03e", upload-time = "2026-12-16T14:41:26Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:3fbb45061f100b1ecc181ae0f4cae84f485569b51b59d069dff1127e2afb199e", upload-time = "2026-12-16T14:42:17Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-win_amd64.whl", hash = "sha256:3ad05a0f6755d26f741ef6433f69e3ce22a7ccb8e2a8a9ec96d1900fa0c49be8", upload-time = "2026-12-16T14:42:30Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp312-cp312-win_arm64.whl", hash = "sha256:b6bf5b80933e089eef8bdf0c4bb6b1163fcc0346606d9d95d76ddc17def96073", upload-time = "2026-12-16T14:42:35Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-linux_s390x.whl", hash = "sha256:5191d39a162f71c757ca23d3774512848b3ec84f63a38fee8fb7bdd3b01b1f23", upload-time = "2026-12-16T14:42:41Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:27964b900af9d6ef46fef0f88d33539d81eefb1c01baab9b0b5cb7f93f122d96", upload-time = "2026-12-16T14:42:50Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:fc57e4c0ab24a187090e631e778c9519cdd3ed2ebf8950444e3daa8648ee2595", upload-time = "2026-12-16T14:42:59Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-win_amd64.whl", hash = "sha256:ab73394017443d418755507c4a14558c4e3f8814ca15595448c4a75249cf9a30", upload-time = "2026-12-16T14:43:07Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp313-cp313-win_arm64.whl", hash = "sha256:7dd520f8c557d0924f881777984befdd9edc1b553fb323a8d51d6f4004ac6a4c", upload-time = "2026-12-16T14:43:11Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-linux_s390x.whl", hash = "sha256:b5a278019c253013e554a1b39749e0777c0607684a2734501906b671b4adb5b3", upload-time = "2026-12-16T14:43:16Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:ff0b448062684d18dbe56ef1319f9e55d32b3a86ade27a6e9faf71f9aec4c1de", upload-time = "2026-12-16T14:43:24Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:829879eec072385f61e5bd371a2e55fd8e6e23068e58eb6562ea5c933a3fd47e", upload-time = "2026-12-16T14:43:33Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-win_amd64.whl", hash = "sha256:9f6367139829bbc793ad814c86b9c40b57770ebc2922039e5a98a870ac589ba1", upload-time = "2026-12-16T14:43:41Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-linux_s390x.whl", hash = "sha256:85ee88b71fb4d4ea9e7d53289b741cb6a7b55a12ceff852122a91adcbea228ff", upload-time = "2026-12-16T14:43:48Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-manylinux_2_28_aarch64.whl", hash = "sha256:82e0f98c2198fa8d990853f7c7221ca30c7ff764221d3b68329c6b8aff088a17", upload-time = "2026-12-16T14:43:55Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:3a59926c1cc0cb84237056029925db137c1ce586d87e982f6a5d379fe4e6b8e5", upload-time = "2026-12-16T14:44:04Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314t-win_amd64.whl", hash = "sha256:27ca9649527851133795d4c59ee0ad0124bdbd71b945772ccbe94f9527654d7a", upload-time = "2026-12-16T14:44:12Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315-manylinux_2_28_aarch64.whl", hash = "sha256:7be3ae781359c891b7a4c9566c0e623de8bc6d98817e67a8a0dfc2a39a7cd000", upload-time = "2026-12-16T14:44:19Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:c04dcb9e8ec0660a8f71424c22969d3ac023a5f0e216d085aef4d4f80f139b9c", upload-time = "2026-12-16T14:44:28Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315-win_amd64.whl", hash = "sha256:877efe513f9b262c04ce58be578d597ddbb90f8777d2ba7489cee4653040ca6f", upload-time = "2026-12-16T14:44:36Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315t-manylinux_2_28_aarch64.whl", hash = "sha256:4183c7b3615cb6e9819af2d8180a3a685acb4c4c156d5e9181441172be84976b", upload-time = "2026-12-16T14:44:42Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315t-manylinux_2_28_x86_64.whl", hash = "sha256:3f8df00ad9012a93dbf88a063a11a49b36050ab6c4739621e0ea7436e7e4eabe", upload-time = "2026-12-16T14:44:51Z" },
+    { url = "https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp315-cp315t-win_amd64.whl", hash = "sha256:fc6a184f7e39c7e06755d4a41947cd355207e9d604f8176c75def760c3cd431a", upload-time = "2026-12-16T14:44:59Z" },
+]
+
+[[package]]
+name = "torch"
+version = "2.16.0+xpu"
+source = { registry = "https://download.pytorch.org/whl/xpu" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
+dependencies = [
+    { name = "dpcpp-cpp-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "filelock", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "fsspec", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-cmplr-lib-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-cmplr-lib-ur", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-cmplr-lic-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-opencl-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-openmp", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-pti", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "intel-sycl-rt", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "jinja2", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "mkl", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "modified-libfabric", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "networkx", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "oneccl", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "oneccl-devel", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "onemkl-license", marker = "platform_machine == 'AMD64' and sys_platform == 'win32' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "onemkl-sycl-blas", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "onemkl-sycl-dft", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "onemkl-sycl-lapack", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "onemkl-sycl-rng", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "onemkl-sycl-sparse", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "pyzes", marker = "platform_machine == 'x86_64' and sys_platform == 'linux' and extra == 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu') or extra == 'extra-24-embeddings-llm-inference-cuda' and extra == 'extra-24-embeddings-llm-inference-xpu'" },
+    { name = "setuptools", version = "82.0.0", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "sympy", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "tbb", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "tcmlib", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "triton-xpu", marker = "(python_full_version < '3.16' or extra == 'extra-24-embeddings-llm-inference-cuda') and extra == 'extra-24-embeddings-llm-inference-xpu' or extra == 'extra-24-embeddings-llm-inference-cpu' and (extra == 'extra-24-embeddings-llm-inference-cuda' or extra == 'extra-24-embeddings-llm-inference-xpu')" },
+    { name = "typing-extensions", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+    { name = "umf", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:09c5f9f1ce7b089c23c0a1be6500b3728bf3b8c89532fc4723741c78d7a2c34e", upload-time = "2026-12-16T15:43:52Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp312-cp312-win_amd64.whl", hash = "sha256:5c23e10fec8f3e9dc1da941084ac732cf66ad8f43190dd1691b08373f62a8783", upload-time = "2026-12-16T15:44:31Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:0b96647fbda40a07dbf01e420af98fb9b731ac0cdcac3492173503b0fa720380", upload-time = "2026-12-16T15:45:09Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp313-cp313-win_amd64.whl", hash = "sha256:87cf0b6b7c9f3e736e771b6eaccab6e20ae4cf179bd05e3a6b282bd668cbbee3", upload-time = "2026-12-16T15:45:46Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:136e4737d803a40bb3e196705e8da0beedde0c50bee6f743e66891c3343f0549", upload-time = "2026-12-16T15:46:23Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp314-cp314-win_amd64.whl", hash = "sha256:2a2be08f006b0e89ea2c313ad54ffda6647d1ff2fcbf6b278b30cafbff33124a", upload-time = "2026-12-16T15:47:01Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp314-cp314t-manylinux_2_28_x86_64.whl", hash = "sha256:0521befa046bdc63deaa091b5147b5c1c93e626c3bd5ff1c6ae4e87dd2fe4181", upload-time = "2026-12-16T15:47:39Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp314-cp314t-win_amd64.whl", hash = "sha256:46b526a62df8c1c124d339f691db7d55f91e256494f4f440d6054a09a5a9fd8d", upload-time = "2026-12-16T15:48:16Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:b05197fdba913c4526ae64ced22a9de79379094975ef251f1eb289b1386cd05b", upload-time = "2026-12-16T15:48:53Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp315-cp315-win_amd64.whl", hash = "sha256:9bb16562d5574ce5c7625adb7d2e7da0d3cf2850baeaaae85881cda335a7e05b", upload-time = "2026-12-16T15:49:31Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp315-cp315t-manylinux_2_28_x86_64.whl", hash = "sha256:3abbc637a360d97de79d4e501f06d935adeb58af97ac219c43031644a8e43d75", upload-time = "2026-12-16T15:50:09Z" },
+    { url = "https://download-r2.pytorch.org/whl/xpu/torch-2.16.0%2Bxpu-cp315-cp315t-win_amd64.whl", hash = "sha256:e1bfeea3bf915f63ab535f1d9c3c8e9cc2bb1058e93a3018bc37fc799248e1ab", upload-time = "2026-12-16T15:50:48Z" },
 ]
 
 [[package]]
@@ -2471,12 +3238,54 @@ wheels = [
 name = "triton"
 version = "3.6.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
 wheels = [
+    { url = "https://files.pythonhosted.org/packages/17/5d/08201db32823bdf77a0e2b9039540080b2e5c23a20706ddba942924ebcd6/triton-3.6.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:374f52c11a711fd062b4bfbb201fd9ac0a5febd28a96fb41b4a0f51dde3157f4", size = 176128243, upload-time = "2026-01-20T16:16:07.857Z" },
     { url = "https://files.pythonhosted.org/packages/ab/a8/cdf8b3e4c98132f965f88c2313a4b493266832ad47fb52f23d14d4f86bb5/triton-3.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:74caf5e34b66d9f3a429af689c1c7128daba1d8208df60e81106b115c00d6fca", size = 188266850, upload-time = "2026-01-20T16:00:43.041Z" },
+    { url = "https://files.pythonhosted.org/packages/3c/12/34d71b350e89a204c2c7777a9bba0dcf2f19a5bfdd70b57c4dbc5ffd7154/triton-3.6.0-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:448e02fe6dc898e9e5aa89cf0ee5c371e99df5aa5e8ad976a80b93334f3494fd", size = 176133521, upload-time = "2026-01-20T16:16:13.321Z" },
     { url = "https://files.pythonhosted.org/packages/f9/0b/37d991d8c130ce81a8728ae3c25b6e60935838e9be1b58791f5997b24a54/triton-3.6.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:10c7f76c6e72d2ef08df639e3d0d30729112f47a56b0c81672edc05ee5116ac9", size = 188289450, upload-time = "2026-01-20T16:00:49.136Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/4e/41b0c8033b503fd3cfcd12392cdd256945026a91ff02452bef40ec34bee7/triton-3.6.0-cp313-cp313t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1722e172d34e32abc3eb7711d0025bb69d7959ebea84e3b7f7a341cd7ed694d6", size = 176276087, upload-time = "2026-01-20T16:16:18.989Z" },
     { url = "https://files.pythonhosted.org/packages/35/f8/9c66bfc55361ec6d0e4040a0337fb5924ceb23de4648b8a81ae9d33b2b38/triton-3.6.0-cp313-cp313t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:d002e07d7180fd65e622134fbd980c9a3d4211fb85224b56a0a0efbd422ab72f", size = 188400296, upload-time = "2026-01-20T16:00:56.042Z" },
+    { url = "https://files.pythonhosted.org/packages/49/55/5ecf0dcaa0f2fbbd4420f7ef227ee3cb172e91e5fede9d0ecaddc43363b4/triton-3.6.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:ef5523241e7d1abca00f1d240949eebdd7c673b005edbbce0aca95b8191f1d43", size = 176138577, upload-time = "2026-01-20T16:16:25.426Z" },
     { url = "https://files.pythonhosted.org/packages/df/3d/9e7eee57b37c80cec63322c0231bb6da3cfe535a91d7a4d64896fcb89357/triton-3.6.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a17a5d5985f0ac494ed8a8e54568f092f7057ef60e1b0fa09d3fd1512064e803", size = 188273063, upload-time = "2026-01-20T16:01:07.278Z" },
+    { url = "https://files.pythonhosted.org/packages/48/db/56ee649cab5eaff4757541325aca81f52d02d4a7cd3506776cad2451e060/triton-3.6.0-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:0b3a97e8ed304dfa9bd23bb41ca04cdf6b2e617d5e782a8653d616037a5d537d", size = 176274804, upload-time = "2026-01-20T16:16:31.528Z" },
     { url = "https://files.pythonhosted.org/packages/f6/56/6113c23ff46c00aae423333eb58b3e60bdfe9179d542781955a5e1514cb3/triton-3.6.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:46bd1c1af4b6704e554cad2eeb3b0a6513a980d470ccfa63189737340c7746a7", size = 188397994, upload-time = "2026-01-20T16:01:14.236Z" },
+]
+
+[[package]]
+name = "triton"
+version = "3.9.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c2/7f/79490a3e16cbda1817f00ad6d05694020f1decb1e063f96e83d1cfd2558d/triton-3.9.0-cp312-abi3-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5542f4328472fd827dbb1ec43873364c2894682cc3f5d1c74a643762900e243e", size = 263270508, upload-time = "2026-10-27T18:39:01.187Z" },
+    { url = "https://files.pythonhosted.org/packages/3f/c9/af85b25e0d98bd921a7646ad1db1c8746250ee04b8f1595982d29b6283cf/triton-3.9.0-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5e52ab4e2f1d64f0ac494c9aa723697b793f81a91c4cae4c36608ca0bc4267bf", size = 285674620, upload-time = "2026-10-27T18:28:11.992Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/56/21c542b570326950db7799145b706fef79a1c6da7e5975c278bb946d3854/triton-3.9.0-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:8d0b97b333d919e86d06a6b3c8656c27eecaf14f74c1eb64d210234603268ba2", size = 263460848, upload-time = "2026-10-27T18:39:15.547Z" },
+    { url = "https://files.pythonhosted.org/packages/26/f5/cdcfdc92a47b3df01759a5172f1fa505aad2b23625ba689fa5883d3ac36e/triton-3.9.0-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:eab30be40d412e947f3b74b20f50e4f8e07dd11439e7ddc6bd6184cabda2be79", size = 285881516, upload-time = "2026-10-27T18:28:23.251Z" },
+    { url = "https://files.pythonhosted.org/packages/63/78/b0e44de35533e5b179ab75a70aad01b5ae012b15ec566064a29c818813e0/triton-3.9.0-cp315-cp315t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:990d43d967bbcc90f973fc17ad9cd7352e67940f41b31d94afd53b9867a3c1a1", size = 263467108, upload-time = "2026-10-27T18:39:28.236Z" },
+    { url = "https://files.pythonhosted.org/packages/b7/bb/931550491793a10fef98a305701a1459129edaaf9146820c529509cdcf74/triton-3.9.0-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:bac2ed42a2b7aa232aeec57c2f7b0d88b61a74a29b3bf358f4cec6b20be356f6", size = 285878775, upload-time = "2026-10-27T18:28:33.737Z" },
+]
+
+[[package]]
+name = "triton-xpu"
+version = "3.9.1"
+source = { registry = "https://download.pytorch.org/whl/xpu" }
+dependencies = [
+    { name = "pyelftools", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://download-r2.pytorch.org/whl/triton_xpu-3.9.1-cp312-abi3-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:e0b3168cfe47cc8770bddc5be337cd5c4b1931799b874e1db524c4c5abd63853", upload-time = "2026-12-16T17:11:18Z" },
+    { url = "https://download-r2.pytorch.org/whl/triton_xpu-3.9.1-cp312-abi3-win_amd64.whl", hash = "sha256:1ca510e11f9a8e3f15ec1330181047f81936358ab996b0651c7292ca16b7d051", upload-time = "2026-12-16T17:11:45Z" },
+    { url = "https://download-r2.pytorch.org/whl/triton_xpu-3.9.1-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:fe3bc08d2675d113eb507bfb401d6f89631e0db0db4fe8dd0c9d94019ef2407c", upload-time = "2026-12-16T17:13:18Z" },
+    { url = "https://download-r2.pytorch.org/whl/triton_xpu-3.9.1-cp314-cp314t-win_amd64.whl", hash = "sha256:9401f912ddd0b7c0b6260bcc28e0606f5b9d43562c7a613c51fb84ba5bf30302", upload-time = "2026-12-16T17:13:39Z" },
+    { url = "https://download-r2.pytorch.org/whl/triton_xpu-3.9.1-cp315-cp315t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5f4dd3d7959d24dafa8bf0ed90e582e6cec54872a99ad441c876c0cb6f1a28b6", upload-time = "2026-12-16T17:13:58Z" },
+    { url = "https://download-r2.pytorch.org/whl/triton_xpu-3.9.1-cp315-cp315t-win_amd64.whl", hash = "sha256:99f1f1dde8d8d43df62625a0fe590a1cd0dad64c587eb98114fc0a2c3a2e0a75", upload-time = "2026-12-16T17:14:18Z" },
 ]
 
 [[package]]
@@ -2525,6 +3334,18 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/55/e3/70399cb7dd41c10ac53367ae42139cf4b1ca5f36bb3dc6c9d33acdb43655/typing_inspection-0.4.2.tar.gz", hash = "sha256:ba561c48a67c5958007083d386c3295464928b01faa735ab8547c5692e87f464", size = 75949, upload-time = "2025-10-01T02:14:41.687Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/dc/9b/47798a6c91d8bdb567fe2698fe81e0c6b7cb7ef4d13da4114b41d239f65d/typing_inspection-0.4.2-py3-none-any.whl", hash = "sha256:4ed1cacbdc298c220f1bd249ed5287caa16f34d44ef4e9c3d0cbad5b521545e7", size = 14611, upload-time = "2025-10-01T02:14:40.154Z" },
+]
+
+[[package]]
+name = "umf"
+version = "1.2.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "tcmlib", marker = "extra == 'extra-24-embeddings-llm-inference-xpu' or (extra == 'extra-24-embeddings-llm-inference-cpu' and extra == 'extra-24-embeddings-llm-inference-cuda')" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/e9/98/4df9fdfac2af58f63652936c6f90c4dbf7c237f6aed2c4310c9583e177b0/umf-1.2.0-py2.py3-none-manylinux_2_28_x86_64.whl", hash = "sha256:238d186fdd9e9c0fe1489da95b19b0b79045fe26c4aa98bd0a022a2a3603c195", size = 429931, upload-time = "2026-10-16T12:37:02.109Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/7c/f35fe9eaae40a31cb7eafdc5689c90f3ba267391b79d010b4bac9f832a4b/umf-1.2.0-py2.py3-none-win_amd64.whl", hash = "sha256:8aab76eb1404812e753fe916de45299ed3c460b227558a41df768c31a663c11e", size = 296227, upload-time = "2026-10-16T12:33:40.537Z" },
 ]
 
 [[package]]

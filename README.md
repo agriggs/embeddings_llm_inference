@@ -37,22 +37,46 @@ Restart VS Code or other IDE so the environment variables are loaded.
 
 Install `uv` by following the [getting started guide](https://docs.astral.sh/uv/getting-started/). It is only a few steps.
 
-Create the virtual environment and activate it:
+Run the one command that matches your hardware. It creates the virtual environment and
+installs only the PyTorch build for that hardware:
+
+| Hardware | Command |
+| --- | --- |
+| NVIDIA GPU (Windows, Linux, or WSL) | `uv sync --extra cuda` |
+| Intel Arc GPU (Windows or Linux) | `uv sync --extra xpu` |
+| No GPU | `uv sync --extra cpu` |
+
+To switch hardware, run the other command; it replaces the PyTorch build. Always include
+the `--extra` option, because plain `uv sync` installs the default PyTorch build instead.
+
+On Linux, an Intel Arc GPU also needs a [driver runtime](#intel-arc-on-linux).
+
+Activate the environment:
 
 Windows (PowerShell)
 ```powershell
-uv sync
 .venv\Scripts\Activate.ps1
 ```
 
 Linux / WSL
 ```bash
-uv sync
 source .venv/bin/activate
 ```
 
-To use an Intel Arc Pro B60 on Ubuntu, follow [Intel Arc Pro B60 on Ubuntu](#intel-arc-pro-b60-on-ubuntu)
-instead of running `uv sync` as shown above.
+Check that PyTorch can use the GPU:
+
+NVIDIA
+```
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+```
+
+Intel Arc
+```
+python -c "import torch; print(torch.__version__, torch.xpu.is_available())"
+```
+
+Expect `+cu128 True` for NVIDIA or `+xpu True` for Intel Arc. `False` means PyTorch
+cannot find the GPU, and the scripts will use the CPU.
 
 If you are behind a TLS intercept (corporate network), you may need to set these environment variables for Python HTTP libraries (`requests`, `httpx`).
 ```
@@ -61,6 +85,45 @@ SSL_CERT_FILE
 ```
 
 A corporate network may also block calls to some LLM API endpoints.
+
+### Intel Arc on Linux
+
+These steps are for Ubuntu 24.04. The compute runtime in Ubuntu's own repository is too
+old for Battlemage cards such as the Arc Pro B60, so install it from
+[Intel's PPA](https://dgpu-docs.intel.com/driver/client/overview.html):
+```bash
+sudo apt install -y software-properties-common
+sudo add-apt-repository -y ppa:kobuk-team/intel-graphics
+sudo apt install -y libze-intel-gpu1 libze1 intel-opencl-icd clinfo
+sudo usermod -aG render $USER
+```
+
+Log out and back in for the group change to apply. `clinfo -l` should then list the GPU.
+
+If the PyTorch check ends in `Segmentation fault` or `clinfo -l` lists nothing, the old
+runtime is probably still installed. Check the version; `23.43` is too old for the B60:
+```bash
+dpkg -l | grep libze-intel-gpu1
+```
+
+**Proxmox LXC:** the container also needs access to the GPU. Do these steps first. The same
+GPU can be passed through to more than one LXC; they share its memory.
+
+1. In the Proxmox shell, find the Arc's `renderD` device by matching its PCI address:
+   ```bash
+   lspci | grep -i vga
+   ls -l /dev/dri/by-path/
+   ```
+2. In the LXC, get the ID of the `render` group:
+   ```bash
+   getent group render
+   ```
+3. In the Proxmox shell, pass the device through and restart the LXC. Replace `200` with
+   the LXC's ID, `renderD128` with the device, and `993` with the group ID:
+   ```bash
+   pct set 200 -dev0 /dev/dri/renderD128,gid=993
+   pct reboot 200
+   ```
 
 ## Source Data
 
@@ -96,12 +159,7 @@ The scripts pick the best accelerator the installed PyTorch supports, fall back
 to CPU, and print the selected device. Intel laptop NPUs would need a separate
 backend such as OpenVINO; this project uses PyTorch.
 
-On Windows, [pyproject.toml](./pyproject.toml) installs the CUDA 12.8 PyTorch build.
-To confirm the GPU is enabled:
-```
-python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
-```
-Expect `+cu128 True`. `+cpu` or `False` means the CPU build is in use.
+If it prints `cpu` on a machine with a GPU, see [Python Environment](#python-environment).
 
 Build times:
 
@@ -110,51 +168,10 @@ Build times:
 | Intel Core Ultra 7 265U (CPU) | 8 minutes |
 | Intel Core Ultra 7 265K (CPU) | 75 seconds |
 | NVIDIA GeForce RTX 5080 (CUDA, Windows and WSL Ubuntu 24.04) | 10-20 seconds |
+| Intel Arc Pro B60 (XPU, Ubuntu 24.04 LXC on Proxmox) | 17.5 seconds; about 2 minutes the first time |
 
-### Intel Arc Pro B60 on Ubuntu
-
-On Linux, `uv sync` installs the CUDA build of PyTorch, which cannot use the B60. These steps
-install the Intel (XPU) build instead. No code changes are needed.
-
-1. Install the Intel GPU driver. These commands are for Ubuntu 24.04, which needs the
-   hardware enablement (HWE) kernel for the B60. For other versions, see Intel's
-   [driver guide](https://dgpu-docs.intel.com/driver/client/overview.html).
-   ```bash
-   sudo apt update
-   sudo apt install -y software-properties-common linux-generic-hwe-24.04
-   sudo add-apt-repository -y ppa:kobuk-team/intel-graphics
-   sudo apt update
-   sudo apt install -y libze-intel-gpu1 libze1 intel-opencl-icd clinfo
-   ```
-2. Give your user access to the GPU, then reboot:
-   ```bash
-   sudo usermod -aG render $USER
-   sudo reboot
-   ```
-3. Check that the B60 is listed:
-   ```bash
-   clinfo -l
-   ```
-4. From the project folder, install the packages with the Intel build of PyTorch:
-   ```bash
-   uv sync --no-install-package torch --no-install-package triton
-   source .venv/bin/activate
-   uv pip install --reinstall-package torch torch --index-url https://download.pytorch.org/whl/xpu
-   ```
-5. Check that PyTorch can use the GPU. Expect a version ending in `+xpu`, then `True`:
-   ```bash
-   python -c "import torch; print(torch.__version__, torch.xpu.is_available())"
-   ```
-6. Create the embeddings. The output should include `Embedding device: xpu`:
-   ```bash
-   python create_car_review_collection.py
-   ```
-
-Run the scripts with `python`, not `uv run`. A plain `uv sync` or `uv run` can put the CUDA
-build back. If that happens, repeat step 4.
-
-In a Proxmox LXC, the kernel comes from the host, so leave out `linux-generic-hwe-24.04`.
-Pass the GPU through as described in [Run with a Local LLM](./RUN_LOCAL_LLM.md#intel-arc-pro-b60-on-proxmox).
+The first build on an Intel Arc GPU is slower because the driver compiles GPU code and saves
+it for later runs. A driver or PyTorch update may cause another slow run.
 
 ## Run GenAI Inference
 

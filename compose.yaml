@@ -1,0 +1,25 @@
+# Local LLM server for an NVIDIA GPU. See RUN_LOCAL_LLM.md.
+services:
+  llama:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda
+    container_name: llama
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - llama-cache:/root/.cache
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # To change models, replace the first line of options.
+    command: >
+      -hf ggml-org/gpt-oss-20b-GGUF --reasoning-effort low
+      -ngl 99 -c 16384 --jinja --host 0.0.0.0 --port 8080
+
+volumes:
+  # Fixed name, so the model cache is shared with the docker run commands.
+  llama-cache:
+    name: llama-cache

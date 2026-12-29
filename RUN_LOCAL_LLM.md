@@ -75,6 +75,22 @@ docker run --rm --name llama --gpus all `
 The first run downloads the Docker image and a model of about 13 GB. The model is
 kept in the `llama-cache` volume. Press Ctrl+C to stop the server.
 
+### Docker Compose
+
+To run the server in the background instead, use [compose.yaml](./compose.yaml). It has the
+same settings and shares the `llama-cache` volume, so the model is not downloaded again.
+From the project folder, in any shell:
+```
+docker compose up -d
+docker compose logs -f --tail 50
+```
+
+Press Ctrl+C to stop following the log; the server keeps running. To stop the server and
+free the GPU memory, run `docker compose down`. The downloaded model is kept.
+
+To change models, edit the first line of options under `command` in `compose.yaml`, then
+run `docker compose up -d` again.
+
 ## Intel Arc Pro B60 on Proxmox
 
 The server runs in Docker inside a Debian 13 LXC. The app can run in a separate LXC

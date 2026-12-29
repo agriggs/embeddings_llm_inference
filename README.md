@@ -11,6 +11,7 @@ Updated to use multiple Large Language Models (LLMs) and removed the sample code
 - [Source Data](#source-data)
 - [Model Configuration](#model-configuration)
 - [Create the Embeddings (RAG Vectors)](#create-the-embeddings-rag-vectors)
+  - [Intel Arc Pro B60 on Ubuntu](#intel-arc-pro-b60-on-ubuntu)
 - [Run GenAI Inference](#run-genai-inference)
 - [Run with a Local LLM](#run-with-a-local-llm)
 - [Example Outputs](#example-outputs)
@@ -49,6 +50,9 @@ Linux / WSL
 uv sync
 source .venv/bin/activate
 ```
+
+To use an Intel Arc Pro B60 on Ubuntu, follow [Intel Arc Pro B60 on Ubuntu](#intel-arc-pro-b60-on-ubuntu)
+instead of running `uv sync` as shown above.
 
 If you are behind a TLS intercept (corporate network), you may need to set these environment variables for Python HTTP libraries (`requests`, `httpx`).
 ```
@@ -106,6 +110,51 @@ Build times:
 | Intel Core Ultra 7 265U (CPU) | 8 minutes |
 | Intel Core Ultra 7 265K (CPU) | 75 seconds |
 | NVIDIA GeForce RTX 5080 (CUDA, Windows and WSL Ubuntu 24.04) | 10-20 seconds |
+
+### Intel Arc Pro B60 on Ubuntu
+
+On Linux, `uv sync` installs the CUDA build of PyTorch, which cannot use the B60. These steps
+install the Intel (XPU) build instead. No code changes are needed.
+
+1. Install the Intel GPU driver. These commands are for Ubuntu 24.04, which needs the
+   hardware enablement (HWE) kernel for the B60. For other versions, see Intel's
+   [driver guide](https://dgpu-docs.intel.com/driver/client/overview.html).
+   ```bash
+   sudo apt update
+   sudo apt install -y software-properties-common linux-generic-hwe-24.04
+   sudo add-apt-repository -y ppa:kobuk-team/intel-graphics
+   sudo apt update
+   sudo apt install -y libze-intel-gpu1 libze1 intel-opencl-icd clinfo
+   ```
+2. Give your user access to the GPU, then reboot:
+   ```bash
+   sudo usermod -aG render $USER
+   sudo reboot
+   ```
+3. Check that the B60 is listed:
+   ```bash
+   clinfo -l
+   ```
+4. From the project folder, install the packages with the Intel build of PyTorch:
+   ```bash
+   uv sync --no-install-package torch --no-install-package triton
+   source .venv/bin/activate
+   uv pip install --reinstall-package torch torch --index-url https://download.pytorch.org/whl/xpu
+   ```
+5. Check that PyTorch can use the GPU. Expect a version ending in `+xpu`, then `True`:
+   ```bash
+   python -c "import torch; print(torch.__version__, torch.xpu.is_available())"
+   ```
+6. Create the embeddings. The output should include `Embedding device: xpu`:
+   ```bash
+   python create_car_review_collection.py
+   ```
+
+Run the scripts with `python`, not `uv run`. A plain `uv sync` or `uv run` can put the CUDA
+build back. If that happens, repeat step 4.
+
+In a Proxmox LXC, the kernel comes from the host, so leave out `linux-generic-hwe-24.04`.
+Pass the GPU through as described in [Run with a Local LLM](./RUN_LOCAL_LLM.md#intel-arc-pro-b60-on-proxmox).
 
 ## Run GenAI Inference
 
